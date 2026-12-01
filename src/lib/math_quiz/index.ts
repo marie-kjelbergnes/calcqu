@@ -1,7 +1,9 @@
 import { ComputeEngine } from "@cortex-js/compute-engine";
 import data from "./questions.json";
 import lessons from "./lessons.json";
+import theory from "./theory.json";
 import type { LessonStep } from "$lib/lesson";
+import type { Category } from "$lib/mcq";
 
 export interface MathQuestion {
     id: string;
@@ -29,6 +31,12 @@ export interface MathCategory {
 const lesson_by_id = lessons as Record<string, LessonStep[]>;
 
 export const categories = (data.categories as MathCategory[]).map((c) => ({ ...c, lesson: lesson_by_id[c.id] }));
+
+/** Multiple choice theory quizzes, sharing the walkthrough of the topic with the same id (without the prefix) */
+export const theory_categories = (theory.categories as Category[]).map((c) => ({
+    ...c,
+    lesson: lesson_by_id[c.id.replace("math123-teori-", "")]
+}));
 
 /** Categories grouped by their heading, in the order the groups first appear */
 export const groups = new Map<string, MathCategory[]>();

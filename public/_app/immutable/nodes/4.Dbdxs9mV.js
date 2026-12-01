@@ -1,0 +1,1 @@
+import"../chunks/B4Byy7pF.js";import"../chunks/v_jBEYI6.js";import{r as e,t}from"../chunks/Buy_VNZ5.js";function n(n){t(n,{title:`INF250`,get categories(){return e}})}export{n as component};

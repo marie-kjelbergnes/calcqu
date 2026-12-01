@@ -1,12 +1,27 @@
 <script lang="ts">
     import { onMount, tick } from "svelte";
     import {
-        groups, grade, render_text, loadResults, saveResults,
+        groups, theory_categories, grade, render_text, loadResults, saveResults,
         type MathCategory, type Results, type Verdict
     } from "$lib/math_quiz";
     import { render_expression } from "$lib/common";
     import FormulaSheet from "$lib/math_quiz/FormulaSheet.svelte";
     import Walkthrough from "$lib/Walkthrough.svelte";
+    import Quiz from "$lib/mcq/Quiz.svelte";
+
+    const MODE_KEY = "calcqu-math123-mode";
+    // calculation questions, or multiple choice theory questions
+    let mode = $state<"calc" | "theory">("calc");
+
+    function set_mode(m: "calc" | "theory") {
+        mode = m;
+        category = null;
+        try {
+            localStorage.setItem(MODE_KEY, m);
+        } catch {
+            // storage unavailable, the mode is only remembered for this visit
+        }
+    }
 
     let results = $state<Results>({});
     let category = $state<MathCategory | null>(null);
@@ -19,6 +34,11 @@
     let learning = $state(false);
 
     onMount(async () => {
+        try {
+            if (localStorage.getItem(MODE_KEY) === "theory") mode = "theory";
+        } catch {
+            // storage unavailable, start with the calculation questions
+        }
         await import("mathlive");
         results = loadResults();
     });
@@ -106,6 +126,14 @@
     };
 </script>
 
+<div class="modes" role="tablist" aria-label="Question type">
+    <button role="tab" aria-selected={mode === "calc"} class:active={mode === "calc"} onclick={() => set_mode("calc")}>Regneoppgaver</button>
+    <button role="tab" aria-selected={mode === "theory"} class:active={mode === "theory"} onclick={() => set_mode("theory")}>Teori</button>
+</div>
+
+{#if mode === "theory"}
+    <Quiz title="MATH123 – teori" categories={theory_categories} />
+{:else}
 <main class:with-sheet={sheet_open && category}>
     {#if !category}
         <h2>MATH123</h2>
@@ -215,8 +243,21 @@
 {#if category}
     <FormulaSheet bind:open={sheet_open} />
 {/if}
+{/if}
 
 <style>
+    .modes {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 1.5rem 1rem 0;
+    }
+
+    .modes button.active {
+        border-color: var(--rose);
+        color: var(--rose);
+    }
+
     main {
         flex-grow: 1;
         padding: 2rem;

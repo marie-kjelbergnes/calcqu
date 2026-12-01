@@ -1,0 +1,2519 @@
+{
+	"categories": [
+		{
+			"id": "dat200-extra-cv",
+			"name": "Cross-validation techniques",
+			"group": "Additional selected questions",
+			"description": "3 from the additional selected questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "Based on the given output (train indices, test indices), what is the correct cross-validation technique?\nX has 6 samples with indices 0–5. Output:\ntrain [2 3 4 5], test [0 1]\ntrain [0 1 4 5], test [2 3]\ntrain [0 1 2 3], test [4 5]",
+					"options": [
+						"K-fold",
+						"Stratified K-fold",
+						"ShuffleSplit",
+						"LeaveOneOut"
+					],
+					"answer": "A",
+					"note": "The test folds are consecutive, non-overlapping blocks taken in order: KFold(n_splits=3) without shuffling."
+				},
+				{
+					"question": "Based on the given output (train indices, test indices), what is the correct cross-validation technique?\nX has 6 samples with indices 0–5, and the labels are y = [0, 0, 0, 0, 1, 1]. Output:\ntrain [2 3 4 5], test [0 1]\ntrain [0 1 3 5], test [2 4]\ntrain [0 1 2 4], test [3 5]",
+					"options": [
+						"K-fold",
+						"Stratified K-fold",
+						"ShuffleSplit",
+						"LeaveOneOut"
+					],
+					"answer": "B",
+					"note": "StratifiedKFold splits each class separately: the four class-0 samples are divided 2/1/1 and the two class-1 samples 0/1/1 over the folds. That is why the test folds are not consecutive blocks as in plain K-fold."
+				},
+				{
+					"question": "Based on the given output (train indices, test indices), what is the correct cross-validation technique?\nX has 10 samples with indices 0–9. Output:\ntrain [1 2 3 4 5 6 7 8 9], test [0]\ntrain [0 2 3 4 5 6 7 8 9], test [1]\n…\ntrain [0 1 2 3 4 5 6 7 8], test [9]",
+					"options": [
+						"K-fold",
+						"Stratified K-fold",
+						"ShuffleSplit",
+						"LeaveOneOut"
+					],
+					"answer": "D",
+					"note": "Every round holds out exactly one sample, and there are as many rounds as samples."
+				},
+				{
+					"question": "Based on the given output (train indices, test indices), what is the correct cross-validation technique?\nX has 6 samples with indices 0–5. Output:\ntrain [1 4 5 0], test [3 2]\ntrain [3 0 1 4], test [2 5]\ntrain [5 2 1 4], test [0 3]",
+					"options": [
+						"K-fold",
+						"Stratified K-fold",
+						"ShuffleSplit",
+						"LeaveOneOut"
+					],
+					"answer": "C",
+					"note": "The test sets are drawn at random in each round independently of each other: samples 2 and 3 are tested twice, while 1 and 4 are never tested. K-fold variants never reuse a test sample."
+				},
+				{
+					"question": "With n samples, how many training rounds does leave-one-out cross-validation run?",
+					"options": [
+						"1",
+						"10, the default",
+						"n/2",
+						"n"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Why is stratified K-fold usually preferred for classification?",
+					"options": [
+						"Each fold keeps (approximately) the same class proportions as the full dataset, which matters especially for imbalanced classes",
+						"It guarantees that each sample is tested more than once",
+						"It uses fewer folds and is therefore faster",
+						"It shuffles the samples, so the folds become independent"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the main drawback of leave-one-out cross-validation on large datasets?",
+					"options": [
+						"It leaves out too much training data in each round",
+						"It cannot be used for classification",
+						"It always overestimates the error by a factor of two",
+						"It is computationally expensive, since one model is fitted per sample"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "The samples are sorted by class (all class 0 first, then class 1). What can go wrong with plain K-fold without shuffling?",
+					"options": [
+						"K-fold refuses to run on sorted data",
+						"Some folds may contain only one class, so the model is validated on classes it hardly saw during training",
+						"The same sample ends up in several test folds",
+						"Nothing, K-fold is independent of the order of the samples"
+					],
+					"answer": "B",
+					"note": "Use shuffle=True or StratifiedKFold."
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-lda",
+			"name": "Linear discriminant analysis (LDA)",
+			"group": "Additional selected questions",
+			"description": "3 from the additional selected questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "Imagine you are dealing with a 10 class classification problem and you want to know how many discriminant vectors that at most can be produced by LDA. What is the correct answer?",
+					"options": [
+						"7",
+						"9",
+						"10",
+						"8"
+					],
+					"answer": "B",
+					"note": "LDA produces at most $c - 1$ discriminants for $c$ classes."
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"Linear Discriminant Analysis is an unsupervised learning algorithm",
+						"In LDA, we maximize between-class variance and minimize within-class variance",
+						"The main application of LDA is training faster and visualization"
+					],
+					"answer": [
+						false,
+						true,
+						false
+					],
+					"note": "LDA uses the class labels, so it is supervised. Faster training and visualization is the answer the course gives for PCA."
+				},
+				{
+					"question": "LDA assumes that:",
+					"options": [
+						"Classes have identical covariance matrices",
+						"All choices",
+						"Features are statistically independent of each other",
+						"The data is normally distributed"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What does LDA use that PCA does not?",
+					"options": [
+						"The class labels",
+						"Eigenvectors",
+						"The covariance matrix of the features",
+						"Standardized features"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which matrices does LDA build to find the discriminant directions?",
+					"options": [
+						"Only the covariance matrix of all the data",
+						"The kernel matrix of the training samples",
+						"The within-class scatter matrix $S_W$ and the between-class scatter matrix $S_B$, then the eigenvectors of $S_W^{-1}S_B$",
+						"The confusion matrix of a classifier"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Why can LDA give at most $c-1$ discriminants for $c$ classes?",
+					"options": [
+						"It is a convention in scikit-learn, not a mathematical limit",
+						"Because the within-class scatter matrix is singular",
+						"Because one class is always used as a reference",
+						"The between-class scatter matrix $S_B$ has rank at most $c-1$, so at most $c-1$ eigenvalues are non-zero"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "How many linear discriminants can LDA find for a binary classification problem?",
+					"options": [
+						"2",
+						"1",
+						"0",
+						"As many as there are features"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-pca",
+			"name": "Principal component analysis (PCA)",
+			"group": "Additional selected questions",
+			"description": "7 from the additional selected questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "What does PCA do?",
+					"options": [
+						"Predicts your target with high efficiency",
+						"Creates clusters in order to let you know what the class is",
+						"Gives you the highest number of features possible, to maximize the efficiency of your Machine Learning algorithm",
+						"Reduces the dimensionality of the data and creates new features from the original features"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"Principal Component Analysis is an unsupervised learning algorithm",
+						"In PCA, we maximize between-class variance and minimize within-class variance",
+						"PCA is used for obtaining faster training and for visualization",
+						"PCA is used for classification",
+						"Linear Discriminant Analysis and Principal Component Analysis are both unsupervised learning algorithms",
+						"In one step of PCA we sort according to the magnitude of the eigenvalues such that the smallest eigenvalues come first. This makes it easier to pick the most impactful principal components by using the first few columns of the transformation matrix."
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						false,
+						false,
+						false
+					],
+					"note": "Maximizing between-class and minimizing within-class variance is LDA. The eigenvalues are sorted in decreasing order, so the largest come first."
+				},
+				{
+					"question": "What will happen when the eigenvalues are roughly equal?",
+					"options": [
+						"PCA will perform outstandingly",
+						"PCA will perform badly",
+						"Cannot say"
+					],
+					"answer": "B",
+					"note": "No direction carries much more variance than the others, so dropping components loses about as much information as it removes dimensions."
+				},
+				{
+					"question": "The most popular dimensionality reduction algorithm is Principal Component Analysis (PCA). Which of the following is/are true about PCA?",
+					"options": [
+						"PCA is an unsupervised method",
+						"PCA searches for the directions where the data has the largest variance",
+						"The number of principal components <= number of features",
+						"All choices"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "multi",
+					"question": "What is true about PCA? (Select all true statements)",
+					"options": [
+						"PCA predicts your target with high efficiency",
+						"PCA creates clusters in order to let you know what the different classes are",
+						"PCA gives you the highest number of features possible which maximizes the efficiency of most machine learning algorithms",
+						"PCA reduces the dimensionality of the data and creates new features from the given features",
+						"PCA finds lines/directions in feature space along which the variance of the data is maximal"
+					],
+					"answer": [
+						"D",
+						"E"
+					]
+				},
+				{
+					"type": "multi",
+					"question": "Select all true completions of the following sentence: The first principal component corresponds to the largest eigenvalue of the …",
+					"options": [
+						"covariance matrix of the data (if the data features are only centered).",
+						"correlation matrix of the data (if the data features are standardized).",
+						"singular matrix of the data.",
+						"kernel matrix of the data."
+					],
+					"answer": [
+						"A",
+						"B"
+					]
+				},
+				{
+					"type": "multi",
+					"question": "Select all correct continuations of the following sentence: The eigenvector corresponding to the first principal component has the same length as …",
+					"options": [
+						"the number of original features in the dataset.",
+						"the number of principal components in the dataset.",
+						"the number of singular values of the covariance matrix.",
+						"the number of samples in the dataset.",
+						"the number of iterations of the PCA algorithm."
+					],
+					"answer": [
+						"A",
+						"B",
+						"C"
+					],
+					"note": "The covariance matrix is $d\\times d$ for $d$ features, so it has $d$ eigenvalues (singular values), $d$ principal components, and each eigenvector has $d$ entries."
+				},
+				{
+					"question": "Why should the features usually be standardized before PCA?",
+					"options": [
+						"Standardization makes the eigenvalues equal",
+						"PCA looks for directions of maximal variance, so features measured on a large scale would dominate the components",
+						"PCA only works on values between 0 and 1",
+						"It turns PCA into a supervised method"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What does the explained variance ratio of a principal component tell you?",
+					"options": [
+						"The angle between the component and the first feature",
+						"Its eigenvalue divided by the sum of all eigenvalues: the fraction of the total variance it captures",
+						"How well the component predicts the class label",
+						"The number of samples that lie on the component"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "How are the principal components related to each other?",
+					"options": [
+						"They are always equal in length to the number of samples",
+						"Each one is a copy of an original feature",
+						"They are orthogonal, so the projected features are uncorrelated",
+						"They are parallel"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is a common way to choose the number of principal components to keep?",
+					"options": [
+						"Always keep exactly two",
+						"Keep the components with the smallest eigenvalues",
+						"Look at the cumulative explained variance and keep enough components to explain e.g. 90–95 % of the variance",
+						"Keep as many components as there are samples"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "In a train/test setting, how should PCA be applied?",
+					"options": [
+						"Fit PCA separately on the training and the test data",
+						"Fit PCA on the training data only, then use it to transform both the training and the test data",
+						"Fit PCA on the test data and transform the training data with it",
+						"Fit PCA on all the data before splitting"
+					],
+					"answer": "B",
+					"note": "Fitting on the test data leaks information about it into the model."
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-kernels",
+			"name": "SVM and kernels",
+			"group": "Additional selected questions",
+			"description": "15 from the additional selected questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "Which of the following are properties that a kernel matrix always has?",
+					"options": [
+						"At least one negative eigenvalue",
+						"All choices",
+						"Symmetric",
+						"Invertible"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "____ is used to learn a linear classifier to classify a non-linear dataset",
+					"options": [
+						"kernel trick",
+						"dependent features",
+						"None of the provided answers",
+						"class variable"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the primary purpose of using kernels in machine learning?",
+					"options": [
+						"To efficiently compute similarities in a transformed feature space without explicit transformation",
+						"To improve the speed of training neural networks",
+						"To reduce the dimensionality of the data"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Why is Kernel PCA often preferred over standard PCA in some applications?",
+					"options": [
+						"It allows for linear transformations instead of nonlinear ones",
+						"It enables the extraction of principal components in a higher-dimensional feature space, making nonlinear patterns more distinguishable",
+						"It reduces computational complexity by avoiding eigendecomposition"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Which of the following is an example of a commonly used kernel function?",
+					"options": [
+						"Linear kernel",
+						"Radial Basis Function (RBF) kernel",
+						"All of these",
+						"Polynomial kernel"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "To improve the performance of SVM on data points that are not linearly separable, SVM can be reformulated and use a concept called …",
+					"options": [
+						"optimization.",
+						"the kernel trick.",
+						"optimal boundaries.",
+						"slack variables.",
+						"minimal margins."
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is/are true about kernels (e.g. in Kernel SVM)?\n1. A Mercer kernel guarantees the existence of a feature map that usually maps low-dimensional input data to a high-dimensional feature space.\n2. A kernel function measures similarity between samples.\n3. The kernel matrix when using a linear kernel consists of inner products of pairs of samples.",
+					"options": [
+						"1",
+						"2",
+						"1 and 2",
+						"None of these",
+						"All of these",
+						"2 and 3"
+					],
+					"answer": "E"
+				},
+				{
+					"type": "multi",
+					"question": "Select all true continuations: The effectiveness of a kernel support vector classifier depends upon …",
+					"options": [
+						"if the kernel trick is used or not.",
+						"the chosen kernel hyperparameters.",
+						"the soft margin parameter C.",
+						"the chosen kernel function."
+					],
+					"answer": [
+						"A",
+						"B",
+						"C",
+						"D"
+					],
+					"note": "In the quiz key all four are marked as correct."
+				},
+				{
+					"question": "Which of the following are properties that a (Mercer/valid) kernel matrix always has?",
+					"options": [
+						"It is a multiple of the identity matrix",
+						"It has only negative eigenvalues",
+						"It is positive (semi-) definite",
+						"All choices"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "_______ is used to turn a linear classifier into a classifier that can predict nonlinear decision boundaries.",
+					"options": [
+						"One-hot encoding",
+						"Nonlinear classification",
+						"The kernel trick",
+						"Principal component analysis",
+						"Kernel matrix inversion",
+						"None of the provided answers"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which of the following is NOT true about the kernel trick in SVM?",
+					"options": [
+						"For valid kernels, it is guaranteed that a corresponding feature mapping exists",
+						"The kernel can be seen to measure the similarity between samples",
+						"Introducing kernels reduces the computational demand",
+						"It projects the data into a higher-dimensional space where the data might be linearly separable"
+					],
+					"answer": "C",
+					"note": "The kernel trick avoids computing the feature map explicitly, but a kernel SVM is still more demanding than a linear SVM."
+				},
+				{
+					"question": "In SVM, the margin is …",
+					"options": [
+						"the distance between the points in the two classes that are furthest apart",
+						"the average distance between the points in the two classes",
+						"the gap between the decision boundary and the hyperplanes for the classes"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "In SVM, the support vectors are …",
+					"options": [
+						"vectors that are perpendicular to the decision boundary, and their length is equal to the distance between the decision boundary and each of the points in the training set",
+						"points in space representing the sample average of each of the two classes in all the features",
+						"the training samples that are closest to the separating hyperplane"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "The risk of overfitting increases when the margins are …",
+					"options": [
+						"small",
+						"The size of the margin does not affect the risk of overfitting, since this is only dependent on the actual training samples used",
+						"large"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Higher values of the parameter C …",
+					"options": [
+						"penalizes samples far from the decision boundary strongly",
+						"leads to a lower penalization of samples in or on the wrong side of the margin",
+						"penalizes samples in or on the wrong side of the margin strongly"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "In an RBF kernel SVM, what happens when gamma is made very large?",
+					"options": [
+						"Each training sample only influences its close neighbourhood, giving a very wiggly decision boundary and a risk of overfitting",
+						"The kernel matrix becomes the zero matrix",
+						"The margin becomes infinitely wide",
+						"The decision boundary becomes a straight line"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "A kernel function $k(\\mathbf x, \\mathbf x')$ is equal to …",
+					"options": [
+						"the Euclidean distance between $\\mathbf x$ and $\\mathbf x'$",
+						"the sum of the features of $\\mathbf x$ and $\\mathbf x'$",
+						"the predicted class of $\\mathbf x$",
+						"the inner product $\\phi(\\mathbf x)^T\\phi(\\mathbf x')$ of the two samples in the feature space"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which training samples does a trained kernel SVM need in order to classify a new sample?",
+					"options": [
+						"None, it only stores the weight vector in the feature space",
+						"All training samples",
+						"Only the class means",
+						"Only the support vectors"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What happens to an SVM's margin when C is decreased?",
+					"options": [
+						"The margin gets wider, and more samples are allowed inside it or on the wrong side (stronger regularization)",
+						"Nothing, C only changes the training time",
+						"The kernel changes from RBF to linear",
+						"The margin gets narrower and fewer violations are allowed"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What does the linear kernel $k(\\mathbf x, \\mathbf x') = \\mathbf x^T\\mathbf x'$ correspond to?",
+					"options": [
+						"A random projection",
+						"No transformation at all: a kernel SVM with this kernel is an ordinary linear SVM",
+						"A mapping to an infinite-dimensional space",
+						"A polynomial of degree 2"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-metrics",
+			"name": "ROC, bias–variance and performance metrics",
+			"group": "Additional selected questions",
+			"description": "8 from the additional selected questions, then 6 new in the same style.",
+			"questions": [
+				{
+					"question": "Given the following ROC curves, which statement is correct?",
+					"options": [
+						"The black curve refers to excellent performance",
+						"The black curve refers to good performance",
+						"The black curve refers to bad performance",
+						"The black curve refers to random performance"
+					],
+					"answer": "C",
+					"note": "It is only slightly above the diagonal, so it is barely better than guessing.",
+					"image": "/dat200/roc-curves.svg",
+					"imageAlt": "ROC curves for four methods: method 4 (blue) close to the upper left corner, method 3 (green), method 2 (orange), method 1 (black) just above the dashed red diagonal."
+				},
+				{
+					"question": "Given the following ROC curves, which statement is correct?",
+					"options": [
+						"The dashed red curve refers to excellent performance",
+						"The dashed red curve refers to good performance",
+						"The dashed red curve refers to bad performance",
+						"The dashed red curve refers to random performance"
+					],
+					"answer": "D",
+					"image": "/dat200/roc-curves.svg",
+					"imageAlt": "ROC curves for four methods: method 4 (blue) close to the upper left corner, method 3 (green), method 2 (orange), method 1 (black) just above the dashed red diagonal."
+				},
+				{
+					"question": "What is correct about the precision?",
+					"options": [
+						"It compares the number of correct positives predicted by your model to the total number of positives it predicts.",
+						"The ratio of correctly predicted observations to the total observations.",
+						"It is the weighted harmonic mean of precision and recall"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is correct about the accuracy?",
+					"options": [
+						"It compares the number of correct positives predicted by your model to the total number of positives it predicts.",
+						"The ratio of correctly predicted observations to the total observations.",
+						"It is the weighted harmonic mean of precision and recall"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is correct about the F1 score?",
+					"options": [
+						"It compares the number of correct positives predicted by your model to the total number of positives it predicts.",
+						"The ratio of correctly predicted observations to the total observations.",
+						"It is the weighted harmonic mean of precision and recall"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is bias?",
+					"options": [
+						"It is the difference between the average prediction of our model and the correct value which we are trying to predict. Models with high bias pay very little attention to the training data.",
+						"It is the variability of model predictions for a given data point or a value which tells us the spread of our data. Models with high variance pay a lot of attention to training data and do not generalize to data which it hasn't seen before.",
+						"It is the noise term in the true relationship that cannot fundamentally be reduced by any model. It typically comes from inherent randomness or an incomplete feature set."
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is variance?",
+					"options": [
+						"It is the difference between the average prediction of our model and the correct value which we are trying to predict. Models with high bias pay very little attention to the training data.",
+						"It is the variability of model predictions for a given data point or a value which tells us the spread of our data. Models with high variance pay a lot of attention to training data and do not generalize to data which it hasn't seen before.",
+						"It is the noise term in the true relationship that cannot fundamentally be reduced by any model. It typically comes from inherent randomness or an incomplete feature set."
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is the irreducible error?",
+					"options": [
+						"It is the difference between the average prediction of our model and the correct value which we are trying to predict. Models with high bias pay very little attention to the training data.",
+						"It is the variability of model predictions for a given data point or a value which tells us the spread of our data. Models with high variance pay a lot of attention to training data and do not generalize to data which it hasn't seen before.",
+						"It is the noise term in the true relationship that cannot fundamentally be reduced by any model. It typically comes from inherent randomness or an incomplete feature set."
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Given the following ROC curves, which method performs best?",
+					"options": [
+						"Method 1 (black)",
+						"Method 2 (orange)",
+						"Method 3 (green)",
+						"Method 4 (blue)"
+					],
+					"answer": "D",
+					"note": "It is closest to the upper left corner (high true positive rate at a low false positive rate) and has the largest area under the curve.",
+					"image": "/dat200/roc-curves.svg",
+					"imageAlt": "ROC curves for four methods: method 4 (blue) close to the upper left corner, method 3 (green), method 2 (orange), method 1 (black) just above the dashed red diagonal."
+				},
+				{
+					"question": "What is recall?",
+					"options": [
+						"The fraction of all predictions that are correct",
+						"The fraction of predicted positives that are correct: TP / (TP + FP)",
+						"The fraction of actual negatives that are predicted negative",
+						"The fraction of the actual positives that the model finds: TP / (TP + FN)"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What does one single point on a ROC curve correspond to?",
+					"options": [
+						"The true and false positive rates of the classifier for one particular decision threshold",
+						"One training sample",
+						"One feature of the dataset",
+						"One fold of cross-validation"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Why is the F1 score a harmonic mean rather than an arithmetic mean of precision and recall?",
+					"options": [
+						"It makes the score independent of the class balance",
+						"It always gives the same value as the accuracy",
+						"It is easier to compute",
+						"The harmonic mean is low if either of them is low, so a model can't get a high F1 score by being good at only one of them"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "How does the expected prediction error decompose?",
+					"options": [
+						"Bias + variance − irreducible error",
+						"Bias × variance",
+						"Only variance, bias cancels out",
+						"Bias² + variance + irreducible error"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "A model has high error on both the training set and the test set. What is the most likely problem?",
+					"options": [
+						"High variance (overfitting)",
+						"High bias (underfitting)",
+						"The irreducible error is zero",
+						"Too much training data"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-intro",
+			"name": "Introduction and data inspection",
+			"group": "Additional selected questions",
+			"description": "6 from the additional selected questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "What are the three main types of machine learning algorithms?",
+					"options": [
+						"Supervised learning, deep learning and clustering",
+						"Classification, regression and clustering",
+						"Supervised learning, unsupervised learning and reinforcement learning",
+						"Supervised learning, unsupervised learning and regression"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the main difference between supervised and unsupervised learning?",
+					"options": [
+						"Supervised learning looks for linear patterns in the data, while unsupervised learning looks for clusters in the data",
+						"Supervised learning deals with labelled data, while unsupervised learning uses un-labelled data",
+						"Supervised learning is a combination of clustering and regression, where the regression “supervises” the clustering"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What characterizes reinforcement learning?",
+					"options": [
+						"Reinforcement learning maximises the value of an outcome variable by adjusting the coefficients in a regression process",
+						"Reinforcement learning maximises the total reward of a series of actions, based on the feedback",
+						"Reinforcement learning aims to predict an outcome variable from one or several features"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "How is tabular data normally ordered in machine learning?",
+					"options": [
+						"Rows are samples, columns are variables, and each cell of the table contains a value of one of the variables for one of the samples",
+						"Rows are variables, columns are samples, and each cell of the table contains a value of one of the variables for one of the samples",
+						"Rows are features, columns are categories and each cell of the table contains the category for one of the features"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What information can we get from pair plots?",
+					"options": [
+						"Median, standard deviation and whiskers highlighting outliers",
+						"Clusters of variables containing overlapping information",
+						"Distributions of the variables and relationships between pairs of variables"
+					],
+					"answer": "C"
+				},
+				{
+					"type": "multi",
+					"question": "Which of the following plots are univariate?",
+					"options": [
+						"Density plots",
+						"Histograms",
+						"Violin plots",
+						"Bar plots",
+						"Scatter-plots",
+						"Box plots"
+					],
+					"answer": [
+						"A",
+						"B",
+						"C",
+						"D",
+						"F"
+					],
+					"note": "A scatter plot shows the relationship between two variables."
+				},
+				{
+					"question": "What is the difference between classification and regression?",
+					"options": [
+						"There is no difference",
+						"Classification uses one feature, regression uses several",
+						"Classification is unsupervised, regression is supervised",
+						"Classification predicts a categorical class label, regression predicts a continuous value"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Clustering is an example of …",
+					"options": [
+						"regression",
+						"reinforcement learning",
+						"supervised learning",
+						"unsupervised learning"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What does a box plot show?",
+					"options": [
+						"The full shape of the distribution as a smooth curve",
+						"The relationship between two variables",
+						"The mean and the standard deviation only",
+						"The median, the quartiles (the box), the whiskers and possible outliers"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is a correlation heatmap useful for?",
+					"options": [
+						"Finding the optimal learning rate",
+						"Showing the decision boundary of a classifier",
+						"Spotting features that are strongly linearly related to each other or to the target",
+						"Counting the samples in each class"
+					],
+					"answer": "C"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-perceptron",
+			"name": "Perceptron, Adaline and scikit-learn",
+			"group": "Additional selected questions",
+			"description": "10 from the additional selected questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the One-vs-Rest approach used for?",
+					"options": [
+						"Extending a binary classifier to multi-class problems",
+						"Separating patterns in the data from noise",
+						"Predicting one feature as a function of the rest for all features to reveal relationships between the features"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which of the following is important when splitting into a training set and a test set?",
+					"options": [
+						"Ensuring that the distributions of the classes are balanced in both sets",
+						"Ensuring that possible outliers are placed in the training set and not in the test set",
+						"That the training set is at least twice as large as the test set"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the eta0 parameter in the Perceptron?",
+					"options": [
+						"The learning rate",
+						"A parameter that ensures reproducibility",
+						"The starting point for the optimization"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What can happen if the learning rate is very large?",
+					"options": [
+						"The algorithm requires more epochs until convergence",
+						"The algorithm might overshoot the global cost minimum",
+						"The algorithm converges very quickly to the global minimum"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is the main difference between Gradient Descent (GD) and Newton’s method?",
+					"options": [
+						"GD finds the root of a function, while Newton’s method finds the minimum of a function",
+						"GD finds the minimum of a function, while Newton’s method finds the root of a function",
+						"GD is an optimization method, while Newton’s method is a regression method"
+					],
+					"answer": "B",
+					"note": "Newton's method can still be used for optimization by finding a root of the derivative."
+				},
+				{
+					"question": "What is the threshold function used for in a perceptron?",
+					"options": [
+						"Preventing the absolute values of the weights from becoming larger than a fixed value",
+						"Transforming the net input to a binary output of -1 or 1",
+						"Imposing constraints to the optimization by ensuring that the net input keeps within the interval [-1,1]"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "In ML, the bias unit is …",
+					"options": [
+						"a measure of the nonlinearity of the data",
+						"a measure of the degree to which the majority class dominates over the minority class",
+						"a constant term which is part of the net input equation",
+						"an alternative notation for the prediction error"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which of the following is NOT true about the learning rate?",
+					"options": [
+						"It is typically a constant between 0 and 1",
+						"It is a hyperparameter which controls the step size in the updating of the weights",
+						"It is equal to the number of iterations until convergence divided by the number of weight values learned"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "In Adaline, the activation function is …",
+					"options": [
+						"a hyperbolic tangent function",
+						"a sigmoid function",
+						"a linear function"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Feature scaling improves gradient descent because …",
+					"options": [
+						"even with a very high learning rate, the scaling will prevent the learning from overshooting the global optimum",
+						"scaling to a standard distribution helps the learning to converge more quickly",
+						"the features with the largest span in absolute values gets the highest importance, which drives the algorithm to convergence faster"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "When does the perceptron update its weights?",
+					"options": [
+						"Only when the learning rate is larger than 1",
+						"After every sample, whether it is classified correctly or not",
+						"Only once, after the last epoch",
+						"Only when a training sample is misclassified"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which cost function does Adaline minimize?",
+					"options": [
+						"The sum of squared errors between the (linear) activation and the true labels",
+						"The hinge loss",
+						"The entropy of the predictions",
+						"The number of misclassified samples"
+					],
+					"answer": "A",
+					"note": "Because the activation is linear, this cost is differentiable and convex, so gradient descent can be used."
+				},
+				{
+					"question": "What is the difference between batch gradient descent and stochastic gradient descent (SGD)?",
+					"options": [
+						"SGD always reaches a lower cost than batch GD",
+						"Batch GD uses a random learning rate",
+						"Batch GD updates the weights once per pass using all samples, SGD updates them after each individual sample",
+						"SGD only works for classification"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What can happen if the learning rate is very small?",
+					"options": [
+						"The algorithm diverges",
+						"The algorithm overshoots the minimum",
+						"The algorithm converges very slowly and may need many epochs",
+						"The weights become zero after one epoch"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the random_state parameter used for in scikit-learn?",
+					"options": [
+						"Setting the learning rate",
+						"Choosing the number of epochs",
+						"Making results that depend on randomness (shuffling, initialization) reproducible",
+						"Selecting the regularization strength"
+					],
+					"answer": "C"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-regression",
+			"name": "Linear and logistic regression",
+			"group": "Additional selected questions",
+			"description": "5 from the additional selected questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "Why do we minimize the sum of squared errors rather than the sum of the absolute values of the errors in linear regression?",
+					"options": [
+						"We want larger errors to count more than smaller errors",
+						"We want negative and positive residuals to count equally",
+						"It improves convergence"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which of the following are requirements for the least squares solution to be unique?",
+					"options": [
+						"The features must have linear relationships with the response",
+						"The matrix X′X must be non-singular",
+						"There must be no extreme outliers",
+						"The absolute value of the slope must be significantly larger than zero"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is the relation between linear regression and Adaline?",
+					"options": [
+						"Adaline is linear regression with a threshold function added",
+						"Linear regression uses a linear activation function, while Adaline uses a non-linear activation function",
+						"Linear regression uses a linear activation function, while Adaline uses a sigmoid activation function"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the main difference between Logistic regression and Adaline?",
+					"options": [
+						"Logistic regression uses the logit function as an activation function, while Adaline uses the sigmoid function",
+						"Logistic regression uses a linear activation function, while Adaline uses the sigmoid function",
+						"Logistic regression uses a sigmoid activation function, while Adaline uses a linear activation function",
+						"Logistic regression does not include a threshold function"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the relation between the sigmoid function and the logit (log-odds)?",
+					"options": [
+						"The sigmoid function is the inverse of the logit",
+						"The logit is the logarithm of the sigmoid function",
+						"The sigmoid function is equal to 1 divided by the logit"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "How is the output of the sigmoid in logistic regression interpreted?",
+					"options": [
+						"As the number of the predicted class",
+						"As the error of the prediction",
+						"As the distance to the decision boundary",
+						"As the probability that the sample belongs to the positive class, given its features"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which cost function is minimized in logistic regression?",
+					"options": [
+						"The sum of squared errors",
+						"The hinge loss",
+						"The negative log-likelihood (log loss / cross-entropy)",
+						"The number of misclassifications"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the logit of a probability $p$?",
+					"options": [
+						"$\\log p$",
+						"$\\dfrac{1}{1+e^{-p}}$",
+						"$\\log\\dfrac{p}{1-p}$",
+						"$1 - p$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What shape does the decision boundary of (plain) logistic regression have?",
+					"options": [
+						"Any shape, depending on the data",
+						"A step function",
+						"Linear: it is where the net input $z = \\mathbf w^T\\mathbf x + b$ is zero, i.e. where the probability is 0.5",
+						"Always circular"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What does the coefficient of determination $R^2$ measure in linear regression?",
+					"options": [
+						"The fraction of correctly classified samples",
+						"The number of features used",
+						"The proportion of the variance in the response that is explained by the model",
+						"The slope of the regression line"
+					],
+					"answer": "C"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-regularization",
+			"name": "L1 and L2 regularization",
+			"group": "Additional selected questions",
+			"description": "8 from the additional selected questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the main difference between L1 and L2 regularization for regression?",
+					"options": [
+						"L1 adds the sum of the absolute values of the coefficients to the loss function, while L2 adds the sum of the squares of the coefficients.",
+						"L1 and L2 both add the sum of the absolute values of the coefficients to the loss function, but L2 also adds a penalty term to prevent overfitting.",
+						"L1 and L2 both add the sum of the squares of the coefficients to the loss function, but L2 also adds a penalty term to prevent overfitting.",
+						"L1 adds the sum of the squares of the coefficients to the loss function, while L2 adds the sum of the absolute values of the coefficients."
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which of the following is an advantage of L1 regularization over L2 regularization?",
+					"options": [
+						"L1 is more flexible than L2",
+						"L1 is computationally slower than L2",
+						"None of the provided answers",
+						"L1 can produce sparse models"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which of the following statements is true regarding Elastic Net regularization?",
+					"options": [
+						"Elastic Net only adds the sum of the absolute values of the coefficients to the loss function.",
+						"Elastic Net only adds the sum of the squares of the coefficients to the loss function.",
+						"Elastic Net is only suitable for linear regression.",
+						"Elastic Net is a combination of L1 and L2 regularization."
+					],
+					"answer": "D"
+				},
+				{
+					"question": "When should you use L1 regularization?",
+					"options": [
+						"When you want to prioritize model interpretability over performance.",
+						"When you have few features and suspect that all of them are important.",
+						"When you have many features and suspect that only a small subset of them are important.",
+						"None of the provided answers"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the main difference between Ridge regression and Lasso regression?",
+					"options": [
+						"Ridge regression adds the sum of the absolute values of the coefficients to the loss function, while Lasso adds the sum of the squares of the coefficients.",
+						"Ridge regression and Lasso regression are identical.",
+						"Ridge regression adds the sum of the squares of the coefficients to the loss function, while Lasso adds the sum of the absolute values of the coefficients.",
+						"Ridge regression and Lasso regression both add the sum of the squares of the coefficients to the loss function, but Ridge also adds a penalty term to prevent overfitting."
+					],
+					"answer": "C"
+				},
+				{
+					"question": "When should you use Elastic Net regularization?",
+					"options": [
+						"When you have many features and suspect that only a small subset of them are important.",
+						"When you have few features and suspect that all of them are important.",
+						"When you want to prioritize model interpretability over performance.",
+						"When you have a large training set and want to balance the tradeoff between L1 and L2 regularization."
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is the difference between Ridge regression and L2-regularized regression?",
+					"options": [
+						"Ridge regression targets coefficients within the ridge region while L2 regularization targets all coefficients.",
+						"Ridge regression adds the absolute value of the regression coefficients to the loss function, while L2 regularization adds the squared coefficients to the loss function.",
+						"There is no difference. These are two names for the same thing.",
+						"Ridge regression is used for linear regression, while L2 regularization is only used with Logistic regression."
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the difference between L2 and L1 regularization?",
+					"options": [
+						"L2 regularization uses the square value of C, while L1 regularization uses C directly",
+						"L2 regularization uses 2 x C regularization strength, while L1 regularization uses C directly",
+						"L2 regularization puts constraints on the sum of the squares of the weights, while L1 regularization puts constraints on the sum of the absolute values of the weights"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Geometrically, why does L1 regularization tend to set some weights exactly to zero?",
+					"options": [
+						"L1 rounds small weights to zero after training",
+						"L1 removes the features with the smallest variance first",
+						"The L1 constraint region is a diamond with corners on the axes, and the cost contours often first touch it in a corner",
+						"The L1 constraint region is a circle"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What happens to the coefficients in Ridge regression when the regularization parameter (alpha / λ) is increased?",
+					"options": [
+						"All of them become exactly zero immediately",
+						"They are unchanged, only the intercept changes",
+						"They grow larger",
+						"They shrink towards zero (but rarely become exactly zero), giving more bias and less variance"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Why should features be standardized before using L1 or L2 regularization?",
+					"options": [
+						"Regularization only works with values between 0 and 1",
+						"It removes the need for a regularization parameter",
+						"It makes the cost function non-convex",
+						"The penalty depends on the size of the coefficients, which depends on the scale of the features, so unscaled features would be penalized unequally"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Is the intercept (bias unit) usually included in the regularization penalty?",
+					"options": [
+						"Yes, it is always penalized twice as hard",
+						"Only in L2 regularization",
+						"Only in L1 regularization",
+						"No, only the feature weights are penalized"
+					],
+					"answer": "D"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-overfitting",
+			"name": "Overfitting and regularisation",
+			"group": "Additional selected questions",
+			"description": "6 from the additional selected questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "A model is overfitted if it …",
+					"options": [
+						"performs well on the training set but not on the test set",
+						"gives consistently too high predictions of the response values for the test set samples",
+						"performs well on the test set but not on the training set"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "A model is underfitted if it …",
+					"options": [
+						"is not complex enough to capture the patterns in the training data well",
+						"performs well on the training set but not on the test set",
+						"gives consistently too low predictions of the response values for the test set samples"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "In the context of model fitting, model variance measures …",
+					"options": [
+						"the consistency of the model prediction for a particular sample",
+						"the total span of the reference response values",
+						"the total span of the predicted response values"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "In the context of model fitting, model bias measures …",
+					"options": [
+						"how far off the predictions are from the correct values, in general",
+						"the difference between the prediction error for the training set and the test set",
+						"the amount of the prediction error that is due to random noise in the data"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which of the following is NOT a way to tackle overfitting?",
+					"options": [
+						"Introduce a penalty for complexity via regularization",
+						"Reduce the dimensionality of the data",
+						"Collect more training data",
+						"Change the train/test split to minimise the test set prediction error",
+						"Choose a simpler model with fewer parameters"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Decreasing the value of C …",
+					"options": [
+						"does not have any effect on the regularization strength",
+						"decreases the regularization strength",
+						"increases the regularization strength"
+					],
+					"answer": "C",
+					"note": "In scikit-learn, C is the inverse of the regularization strength."
+				},
+				{
+					"question": "A learning curve shows a large gap between high training accuracy and lower validation accuracy. What does this indicate, and what may help?",
+					"options": [
+						"The learning rate is too small",
+						"High variance (overfitting); more training data or more regularization may help",
+						"The model is perfect",
+						"High bias (underfitting); a simpler model will help"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "In a learning curve, both the training and the validation accuracy are low and close to each other. What does this indicate?",
+					"options": [
+						"Data leakage",
+						"High bias (underfitting): the model is too simple",
+						"High variance (overfitting)",
+						"That more data will fix the problem"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What does a validation curve show?",
+					"options": [
+						"Performance as a function of the training set size",
+						"The weights of the model during training",
+						"The ROC curve for each fold",
+						"Training and validation performance as a function of one hyperparameter, e.g. C"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Why is a model with very many parameters and few training samples prone to overfitting?",
+					"options": [
+						"It needs a smaller learning rate",
+						"It has enough flexibility to fit the noise in the training data instead of the underlying pattern",
+						"Its training error is always high",
+						"It can't fit the training data at all"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-preprocessing",
+			"name": "Preprocessing and feature selection",
+			"group": "Additional selected questions",
+			"description": "5 from the additional selected questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "Why can the holdout method lead to an overestimation of the model performance?",
+					"options": [
+						"The test set becomes part of the model selection",
+						"The model selection happens prior to the model evaluation",
+						"The test set might not contain the same amount of information as in the training set"
+					],
+					"answer": "A"
+				},
+				{
+					"type": "match",
+					"question": "Are the following variables ordinal or nominal?",
+					"items": [
+						{
+							"text": "T-shirt size"
+						},
+						{
+							"text": "T-shirt color"
+						},
+						{
+							"text": "Countries"
+						},
+						{
+							"text": "Gender"
+						}
+					],
+					"choices": [
+						{
+							"text": "Ordinal"
+						},
+						{
+							"text": "Nominal"
+						}
+					],
+					"answer": [
+						0,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"question": "Why is it sometimes an advantage to use one-hot-encoding instead of integers directly as class labels in classification?",
+					"options": [
+						"It allows samples to belong to more than one class",
+						"Some algorithms interpret integers as numbers where the magnitude matters",
+						"It allows for using sparse methods"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Which of the following is NOT true?",
+					"options": [
+						"Greedy algorithms generally yield a suboptimal solution to the problem",
+						"Exhaustive algorithms have higher risk of converging to a local minimum",
+						"Greedy algorithms make locally optimal choices at each iteration of a combinatorial search solved as a sequential problem",
+						"Exhaustive algorithms search for the best solution among all possible solutions"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Why is feature selection using Random Forests sometimes not suitable when two or more features are highly correlated?",
+					"options": [
+						"The feature importance is split among the features, making each feature possibly appear unimportant",
+						"The information in the correlated features will count more than the information in non-correlated features",
+						"All the correlated features will appear as important if at least one of them is"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "How does Sequential Backward Selection (SBS) work?",
+					"options": [
+						"It tries every possible subset of features",
+						"It starts with no features and adds the best one each round",
+						"It starts with all features and repeatedly removes the feature whose removal hurts the performance the least",
+						"It removes the features with the smallest values"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "How should an ordinal feature like T-shirt size (M, L, XL) be encoded?",
+					"options": [
+						"With integers that preserve the order, e.g. M = 1, L = 2, XL = 3",
+						"It should be dropped",
+						"With random integers",
+						"With one-hot encoding, since the order doesn't matter"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Why is one column often dropped when one-hot encoding a feature (drop_first=True)?",
+					"options": [
+						"Because the first category is always an outlier",
+						"To save memory only",
+						"The dummy columns always sum to 1, so one of them is redundant and causes perfect multicollinearity",
+						"To turn the feature into an ordinal feature"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the difference between standardization and min-max normalization?",
+					"options": [
+						"They are the same thing",
+						"Standardization rescales to [0, 1], normalization gives mean 0",
+						"Normalization is only used for the target variable",
+						"Standardization gives mean 0 and standard deviation 1, min-max normalization rescales the values to a fixed range such as [0, 1]"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which is a common way to handle missing values in a feature?",
+					"options": [
+						"Replace them with random large numbers",
+						"Impute them, for example with the mean or the median of the feature (computed on the training data)",
+						"Always delete the whole feature",
+						"Copy the values from the test set"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-pipelines",
+			"name": "Pipelines and validation",
+			"group": "Additional selected questions",
+			"description": "9 from the additional selected questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the main purpose of using pipelines in scikit-learn?",
+					"options": [
+						"To create new datasets",
+						"To visualize data",
+						"To apply preprocessing and modeling steps consistently",
+						"To reduce model complexity"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "How do pipelines prevent data leakage?",
+					"options": [
+						"By training the model with test data",
+						"By ignoring categorical features",
+						"By using only one preprocessing step",
+						"By applying preprocessing steps separately to training and testing data"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which module in scikit-learn is used to combine multiple preprocessing steps for different columns?",
+					"options": [
+						"RandomizedSearchCV",
+						"PipelineUnion",
+						"GridSearchCV",
+						"ColumnTransformer"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is the benefit of integrating preprocessing steps into pipelines?",
+					"options": [
+						"Reduced training time",
+						"Simplified code and maintenance",
+						"Increased model complexity",
+						"Automatic feature selection"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What are the four main steps in an ML pipeline (in order)?",
+					"options": [
+						"Preprocessing, learning, evaluation and prediction",
+						"Loading the data, preprocessing, evaluation and prediction",
+						"Preprocessing, cross-validation, learning and prediction",
+						"Loading the data, separating the variables into features and response, training the model and predicting the response"
+					],
+					"answer": "A"
+				},
+				{
+					"type": "multi",
+					"question": "Which of the following methods are preprocessing methods?",
+					"options": [
+						"Feature extraction",
+						"Standardisation",
+						"Regression",
+						"Cross-validation",
+						"Clustering",
+						"Variable selection",
+						"Classification"
+					],
+					"answer": [
+						"A",
+						"B",
+						"F"
+					]
+				},
+				{
+					"question": "What is cross-validation often used for in ML?",
+					"options": [
+						"Testing whether cross-terms (interactions) of the features have an effect on the response variable",
+						"Testing the generalizability of the models",
+						"Quantifying the correlation between pairs of variables in a dataset, sequentially (one-by-one)"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is the main difference between cross-validation and test set validation?",
+					"options": [
+						"In cross-validation all the data is preprocessed using the parameters from the entire training set, while in test set validation the test set is preprocessed using parameters from only a relatively small part of the training set",
+						"In cross-validation different parts of the test set is used in each of several validation rounds, while in test set validation the entire test set is used",
+						"In cross-validation different parts of the training set is kept out and used for validation in each of several rounds, while in test set validation a separate test set is kept totally out of the training and used only for validation"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "When using test set validation, we …",
+					"options": [
+						"preprocess both the training data and the test data using parameters derived from the training data",
+						"preprocess both the training data and the test data using parameters derived from the test data",
+						"preprocess the training data and the test data using parameters derived from both datasets"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which methods do you call on a StandardScaler for the training data and for the test data?",
+					"options": [
+						"fit on the test data and transform on the training data",
+						"fit_transform on both",
+						"Only fit on both",
+						"fit_transform (or fit, then transform) on the training data, and only transform on the test data"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "A pipeline is made with make_pipeline(StandardScaler(), LogisticRegression()). How do you refer to C in the parameter grid of GridSearchCV?",
+					"options": [
+						"'LogisticRegression.C'",
+						"'logisticregression__C'",
+						"'pipeline_C'",
+						"'C'"
+					],
+					"answer": "B",
+					"note": "make_pipeline names the steps after the lowercased class names, and step and parameter are joined with a double underscore."
+				},
+				{
+					"question": "What does calling predict on a fitted pipeline do?",
+					"options": [
+						"Only runs the final estimator, skipping the preprocessing",
+						"Fits the preprocessing on the new data and predicts with the old model",
+						"Applies the transform of each preprocessing step (with the parameters learned from the training data) and then predicts with the final estimator",
+						"Refits all steps on the new data before predicting"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Why should cross-validation be run on a pipeline rather than on data that was scaled before the split?",
+					"options": [
+						"Cross-validation does not work on scaled data",
+						"Otherwise the scaling parameters are computed with the validation folds included, which leaks information and gives a too optimistic score",
+						"It makes the cross-validation run fewer folds",
+						"Scaling is not allowed in scikit-learn outside a pipeline"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-ensemble",
+			"name": "Ensemble learning",
+			"group": "Additional selected questions",
+			"description": "6 from the additional selected questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "Which of the following ensemble models helps in reducing variance?",
+					"options": [
+						"Voting",
+						"Boosting",
+						"Bagging"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is an ensemble method in machine learning?",
+					"options": [
+						"A technique which uses multiple independent similar or different models/weak learners to derive an output or make some predictions.",
+						"A technique that combines the predictions from multiple machine learning algorithms together to make more accurate predictions than any individual model.",
+						"Both of the above",
+						"None of the provided answers"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which of the following is a common approach to ensemble learning?",
+					"options": [
+						"Bagging",
+						"Boosting",
+						"Both bagging and boosting",
+						"None of the provided answers"
+					],
+					"answer": "C"
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"Boosting is sequential",
+						"Bagging is parallel"
+					],
+					"answer": [
+						true,
+						true
+					],
+					"note": "In boosting each learner depends on the errors of the previous ones. In bagging the learners are trained independently on different bootstrap samples."
+				},
+				{
+					"question": "Which of the following is a potential advantage of Majority Voting?",
+					"options": [
+						"It always produces the most accurate predictions",
+						"It is computationally efficient",
+						"It requires fewer training samples",
+						"It is less prone to overfitting than individual models"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which of the following ensemble models helps in reducing bias?",
+					"options": [
+						"Bagging",
+						"Voting",
+						"Boosting"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is a random forest?",
+					"options": [
+						"Bagging of decision trees, where each split also only considers a random subset of the features",
+						"A clustering algorithm",
+						"Boosting of decision stumps",
+						"One very deep decision tree"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the difference between hard and soft voting?",
+					"options": [
+						"There is no difference",
+						"Hard voting counts the predicted class labels, soft voting averages the predicted class probabilities",
+						"Hard voting uses more classifiers",
+						"Soft voting only works for regression"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Why does majority voting work best when the individual classifiers are diverse?",
+					"options": [
+						"Because identical classifiers can't be combined",
+						"If their errors are not correlated, it is unlikely that most of them are wrong on the same sample",
+						"Diversity does not matter for voting",
+						"Because diverse classifiers are faster to train"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "An ensemble combines classifiers that are each only slightly better than random guessing. Which ensemble method is designed for this?",
+					"options": [
+						"Bagging of unpruned trees",
+						"Leave-one-out",
+						"Boosting",
+						"PCA"
+					],
+					"answer": "C"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-adaboost",
+			"name": "AdaBoost and bagging",
+			"group": "Additional selected questions",
+			"description": "6 from the additional selected questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "What is AdaBoost?",
+					"options": [
+						"A dimensionality reduction algorithm",
+						"A decision tree algorithm",
+						"A clustering algorithm",
+						"A boosting algorithm"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "In AdaBoost, which of the following is true about the weight assigned to each training sample?",
+					"options": [
+						"None of the provided answers",
+						"It is initially assigned uniformly to all samples",
+						"It is initially assigned both uniformly and randomly",
+						"It is assigned randomly to each sample"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "In AdaBoost, how are the coefficients assigned to the weak classifiers in the ensemble?",
+					"options": [
+						"They are assigned randomly",
+						"They are assigned based on their runtime performance",
+						"They are assigned based on their accuracy in classifying the training samples",
+						"They are assigned based on their complexity"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which of the following is a potential disadvantage of AdaBoost?",
+					"options": [
+						"It is prone to overfitting",
+						"It is only suitable for binary classification problems",
+						"It is computationally expensive",
+						"It requires a large amount of training data"
+					],
+					"answer": "A",
+					"note": "It keeps increasing the weights of hard samples, so noisy samples and outliers can get a lot of attention."
+				},
+				{
+					"question": "What is Bagging?",
+					"options": [
+						"A decision tree algorithm",
+						"A boosting algorithm",
+						"An ensemble learning technique",
+						"A clustering algorithm"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "In Bagging, what is the main idea behind the bootstrap sampling?",
+					"options": [
+						"To obtain a larger dataset by duplicating the training samples",
+						"To obtain a subset of the training samples by random sampling without replacement",
+						"To generate new training samples by adding noise to the existing ones",
+						"To obtain a subset of the training samples by random sampling with replacement"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "In AdaBoost, what happens to the weights of the training samples after a boosting round?",
+					"options": [
+						"Misclassified samples are removed",
+						"All weights are reset to be uniform",
+						"Misclassified samples get larger weights and correctly classified samples get smaller weights",
+						"Correctly classified samples get larger weights"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is a typical weak learner in AdaBoost?",
+					"options": [
+						"A kernel SVM with a very large C",
+						"A k-nearest neighbour classifier with k = 1",
+						"A decision stump (a decision tree with depth 1)",
+						"A fully grown decision tree"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What are out-of-bag (OOB) samples in bagging?",
+					"options": [
+						"Samples from the test set",
+						"Samples that were drawn more than once",
+						"The training samples that were not drawn in a given bootstrap sample; they can be used to estimate the generalization error",
+						"Outliers removed before training"
+					],
+					"answer": "C",
+					"note": "On average about 37 % of the samples are left out of each bootstrap sample."
+				},
+				{
+					"question": "For which kind of base model does bagging help the most?",
+					"options": [
+						"Unstable models with high variance, such as unpruned decision trees",
+						"Models that are already perfectly regularized",
+						"Models with high bias, such as decision stumps",
+						"Linear regression with very few features"
+					],
+					"answer": "A"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-trees-knn",
+			"name": "Decision trees and KNN",
+			"group": "Additional selected questions",
+			"description": "7 from the additional selected questions, then 6 new in the same style.",
+			"questions": [
+				{
+					"question": "Which of the following is true about impurity measures?",
+					"options": [
+						"They are measures of how far away from a pure node we are",
+						"They are measures of the variation in the feature values within a specific class",
+						"They are measures of how different the classes are in terms of the features"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Why are Gini impurity and Entropy more often used as impurity measures than the classification error?",
+					"options": [
+						"They are less computationally demanding to calculate, since we don’t have to carry out the entire classification prior to calculating them",
+						"They are differentiable functions, while the classification error is not",
+						"They are easier to interpret in terms of the feature values"
+					],
+					"answer": "B",
+					"note": "They are also more sensitive to changes in the class probabilities of the nodes."
+				},
+				{
+					"question": "Which of the following is NOT true about decision trees?",
+					"options": [
+						"Decision trees can be used for complex decision boundaries",
+						"Decision trees can only be used for linearly separable classes",
+						"Feature scaling is not a requirement for decision trees",
+						"Pruning decision trees can help prevent overfitting"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Which of the following is NOT an advantage of Random Forest over decision trees?",
+					"options": [
+						"Random Forest gives better generalisation performance than individual trees",
+						"Averaging multiple trees can lead to more robust models",
+						"Random Forest gives models that are easier to interpret than decision trees"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What makes KNN fundamentally different from the other classification methods we have dealt with?",
+					"options": [
+						"It does not learn a discriminative function",
+						"It does not use the distance measures, it uses the correlation between the feature values for pairs of data points",
+						"It cannot be extended to multi-class problems"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which of the following is NOT true about the parameter k in KNN?",
+					"options": [
+						"Higher k means that the prediction becomes more costly",
+						"Higher k means less variance, but higher bias",
+						"Higher k means less bias, but higher variance",
+						"Lower k means that the model is more complex and has higher variance"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which of the following is NOT true about KNN?",
+					"options": [
+						"Low cost of adaption to new training samples",
+						"Good predictive vs. computational performance for datasets of moderate size",
+						"Generally good performance for datasets with a high number of features compared to other classification methods"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "How is the information gain of a split computed?",
+					"options": [
+						"The impurity of the parent node minus the weighted average impurity of the child nodes",
+						"The impurity of the parent node plus the impurity of the children",
+						"The depth of the tree after the split",
+						"The number of samples in the largest child node"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the Gini impurity of a pure node (all samples in one class)?",
+					"options": [
+						"0",
+						"1",
+						"0.5",
+						"It is undefined"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What typically happens when a decision tree is allowed to grow very deep?",
+					"options": [
+						"It fits the training data almost perfectly and tends to overfit",
+						"It becomes a linear classifier",
+						"Its training error increases",
+						"It underfits"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Why is KNN called a lazy learner?",
+					"options": [
+						"It uses few features",
+						"It only uses one neighbour",
+						"It just stores the training data and does all the computation when a prediction is made",
+						"It converges slowly"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Why is feature scaling important for KNN?",
+					"options": [
+						"The prediction is based on distances, which are dominated by the features with the largest scale",
+						"KNN needs values between 0 and 1 to compute probabilities",
+						"Scaling decides the value of k",
+						"It is not important for KNN"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Why does KNN suffer from the curse of dimensionality?",
+					"options": [
+						"Distances can't be computed for more than three features",
+						"In high dimensions the data becomes sparse and all distances become similar, so the nearest neighbours are no longer really near",
+						"It can't store high-dimensional data",
+						"The number of neighbours k must grow with the number of features"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-dtreg",
+			"name": "Decision tree regression",
+			"group": "Additional additional questions",
+			"description": "4 from the additional additional questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "In decision tree regression, which of the following is used to split the data at each node?",
+					"options": [
+						"Information gain",
+						"MSE",
+						"Both of the above",
+						"None of the provided answers"
+					],
+					"answer": "C",
+					"note": "In regression trees the impurity of a node is measured with the MSE (the variance of the targets in the node), and the split with the largest information gain, i.e. the largest reduction in MSE, is chosen."
+				},
+				{
+					"question": "What is the primary goal of decision tree regression?",
+					"options": [
+						"To minimize the residual sum of squares",
+						"To minimize the number of splits in the tree",
+						"None of the provided answers",
+						"To maximize the number of nodes in the tree"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which of the following is a disadvantage of decision tree regression?",
+					"options": [
+						"It is computationally efficient",
+						"It can handle missing values well",
+						"It can capture non-linear relationships",
+						"It is prone to overfitting"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is the role of the leaf nodes in decision tree regression?",
+					"options": [
+						"None of the above",
+						"To split the data at each node",
+						"To prevent overfitting",
+						"To predict the target variable for a given observation"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What value does a leaf node in a regression tree predict?",
+					"options": [
+						"The majority class of the samples in the leaf",
+						"The largest target value in the leaf",
+						"A linear function fitted to all training samples",
+						"The mean of the target values of the training samples in that leaf"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What does the prediction function of a decision tree regressor look like?",
+					"options": [
+						"A piecewise constant (step) function",
+						"A straight line",
+						"A sigmoid curve",
+						"A smooth polynomial"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Which hyperparameter is most commonly used to limit overfitting in a decision tree regressor?",
+					"options": [
+						"The learning rate",
+						"The maximum depth of the tree (max_depth)",
+						"The number of neighbours k",
+						"The regularization parameter C"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Why does a decision tree regressor not need feature scaling?",
+					"options": [
+						"Because it scales the features internally",
+						"Each split only compares one feature with a threshold, so the scale of the features does not change the splits",
+						"It does need feature scaling",
+						"Because it only works with binary features"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What happens when a regression tree is grown until every leaf contains only one training sample?",
+					"options": [
+						"The training error becomes zero, but the model overfits and generalizes poorly",
+						"The model underfits",
+						"The test error is guaranteed to be minimal",
+						"The tree becomes a linear regression model"
+					],
+					"answer": "A"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-gboost",
+			"name": "Gradient boosting and XGBoost",
+			"group": "Additional additional questions",
+			"description": "6 from the additional additional questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the main idea behind gradient boosting?",
+					"options": [
+						"Build weak learners sequentially on the residuals",
+						"Build all models independently in parallel",
+						"Assign weights to features instead of samples",
+						"Combine many k-NN models using majority voting"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "In Gradient Boosting with Mean Squared Error (MSE) loss, what are the residuals equivalent to?",
+					"options": [
+						"The predicted value squared",
+						"The difference between actual and predicted values",
+						"The second derivative of the loss",
+						"The average of all targets"
+					],
+					"answer": "B",
+					"note": "With MSE loss the residuals $y - \\hat y$ are exactly the negative gradient of the loss with respect to the prediction (up to a constant factor)."
+				},
+				{
+					"question": "What role does the learning rate ($\\eta$) play in Gradient Boosting?",
+					"options": [
+						"It increases the weight of correct predictions",
+						"It limits the number of iterations",
+						"It controls the depth of decision trees",
+						"It scales the contribution of each tree to prevent overfitting"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which of the following is a key difference between XGBoost and classic Gradient Boosting?",
+					"options": [
+						"Gradient Boosting uses the gain score to split nodes",
+						"XGBoost uses regularization and pruning to improve generalization",
+						"Gradient Boosting supports regularization, XGBoost does not",
+						"XGBoost uses only one decision tree"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "In XGBoost, what does the hyperparameter gamma control?",
+					"options": [
+						"Proportion of features sampled",
+						"Minimum loss reduction required to make a split",
+						"Learning rate decay",
+						"Maximum depth of the tree"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What does the lambda parameter in XGBoost control?",
+					"options": [
+						"The number of trees in the ensemble",
+						"The learning rate applied to each boosting step",
+						"The penalty added to large leaf weights to reduce model complexity",
+						"The minimum loss reduction required to make a split"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the usual initial prediction in gradient boosting for regression with MSE loss?",
+					"options": [
+						"A random value for each sample",
+						"The mean of all target values",
+						"Zero for every sample",
+						"The largest target value"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "How does gradient boosting differ from AdaBoost?",
+					"options": [
+						"Gradient boosting trains the learners in parallel",
+						"There is no difference",
+						"Gradient boosting fits each new learner to the residuals (negative gradients), while AdaBoost reweights the training samples",
+						"AdaBoost can only use linear models"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is typically the trade-off when the learning rate in gradient boosting is made smaller?",
+					"options": [
+						"The trees must be deeper",
+						"More trees are needed, but the model usually generalizes better",
+						"Fewer trees are needed and the model overfits more",
+						"The training error becomes zero immediately"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Why are shallow trees usually used as weak learners in gradient boosting?",
+					"options": [
+						"Each tree only needs to correct a small part of the error, and shallow trees keep the variance low",
+						"Shallow trees give an exact fit to the data",
+						"Because gradient boosting only works with decision stumps",
+						"Deep trees can't be fitted to residuals"
+					],
+					"answer": "A"
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"In XGBoost, a larger gamma gives more conservative trees with fewer splits",
+						"In XGBoost, a larger lambda gives larger leaf weights",
+						"Adding more and more trees in gradient boosting can lead to overfitting",
+						"Gradient boosting reduces mainly variance, just like bagging"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						false
+					],
+					"note": "Gamma and lambda are both regularization: gamma demands a minimum gain for a split, lambda shrinks the leaf weights. Boosting mainly reduces bias, bagging mainly reduces variance."
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-rfreg",
+			"name": "Random forest regression",
+			"group": "Additional additional questions",
+			"description": "6 from the additional additional questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "What is random forest regression?",
+					"options": [
+						"A type of support vector regression model",
+						"A type of linear regression model",
+						"A type of ensemble learning model",
+						"A type of decision tree model"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "How does a random forest regression model make predictions?",
+					"options": [
+						"By averaging the predictions of all decision trees in the forest",
+						"By selecting the prediction of the decision tree with the highest accuracy",
+						"By selecting the prediction of the decision tree with the lowest variance",
+						"By summing the predictions of all decision trees in the forest"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the purpose of bagging in random forest regression?",
+					"options": [
+						"To slow down the training process",
+						"To decrease the number of decision trees in the forest",
+						"To increase the number of features used in the model",
+						"To reduce overfitting and increase model generalization ability"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is the advantage of random forest regression over a single decision tree regression?",
+					"options": [
+						"Random forest regression is faster to train",
+						"Random forest regression can handle missing data",
+						"None of the provided answers",
+						"Random forest regression is more accurate"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which of the following is a disadvantage of random forest regression?",
+					"options": [
+						"It requires a large amount of memory to store the model",
+						"It is not accurate",
+						"None of the provided answers",
+						"It is not interpretable"
+					],
+					"answer": "A",
+					"note": "The course key gives the memory answer: the forest stores hundreds of full trees. It is also harder to interpret than a single tree, but it is not marked as the answer."
+				},
+				{
+					"question": "Which of the following is NOT a hyperparameter in random forest regression?",
+					"options": [
+						"The number of decision trees in the forest",
+						"The learning rate of the model",
+						"The maximum depth of each decision tree",
+						"The minimum number of samples required to split a node"
+					],
+					"answer": "B",
+					"note": "The trees in a random forest are independent and simply averaged, so there is no learning rate. That belongs to boosting."
+				},
+				{
+					"question": "Besides bootstrap sampling, what other randomness is used when building the trees in a random forest?",
+					"options": [
+						"The thresholds are chosen at random",
+						"Each tree uses a random learning rate",
+						"Each split only considers a random subset of the features",
+						"The target values are shuffled"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Why are the trees in a random forest usually grown deep without pruning?",
+					"options": [
+						"Deep trees have low bias, and averaging many of them reduces the high variance",
+						"Because the forest only uses decision stumps",
+						"Deep trees are faster to train",
+						"Pruning is not possible for regression trees"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What usually happens to the test error when more trees are added to a random forest?",
+					"options": [
+						"It decreases and then levels off; more trees do not make the forest overfit",
+						"It keeps increasing",
+						"It oscillates strongly",
+						"It decreases to exactly zero"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Why can't a random forest regressor predict values outside the range of the training targets?",
+					"options": [
+						"Because it standardizes the targets",
+						"Because it clips the predictions",
+						"Each prediction is an average of leaf means, which are averages of training targets",
+						"It can extrapolate just as well as linear regression"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What can the feature importances of a random forest be used for?",
+					"options": [
+						"To compute the $R^2$ score",
+						"To see which features reduce the impurity the most, e.g. for feature selection",
+						"To decide the number of trees",
+						"To find the optimal learning rate"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-ransac",
+			"name": "RANSAC",
+			"group": "Additional additional questions",
+			"description": "6 from the additional additional questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the RANSAC algorithm used for in linear regression?",
+					"options": [
+						"To increase the complexity of the model",
+						"To find the best classification model",
+						"None of the provided answers",
+						"To remove outliers from the dataset"
+					],
+					"answer": "D",
+					"note": "More exactly: to fit a robust model using only the inliers, so the outliers don't influence the fit."
+				},
+				{
+					"question": "How does the RANSAC algorithm identify outliers?",
+					"options": [
+						"By calculating the mean of the dataset",
+						"By repeatedly selecting a subset of data points at random and fitting a line to them",
+						"By calculating the correlation coefficient of the dataset",
+						"By calculating the standard deviation of the dataset"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is the minimum number of data points required to apply the RANSAC algorithm for linear regression?",
+					"options": [
+						"1",
+						"4",
+						"3",
+						"2"
+					],
+					"answer": "D",
+					"note": "Two points are needed to define a line."
+				},
+				{
+					"question": "What is the main advantage of the RANSAC algorithm over traditional linear regression?",
+					"options": [
+						"It is more accurate for classification",
+						"It is slower",
+						"It is less affected by outliers",
+						"It requires less memory"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the role of the threshold parameter in the RANSAC algorithm?",
+					"options": [
+						"To determine the maximum number of outliers allowed",
+						"To determine the maximum distance between a point and the fitted line to be considered an inlier",
+						"To determine the maximum number of iterations",
+						"To determine the minimum number of inliers required"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "How does the RANSAC algorithm terminate?",
+					"options": [
+						"None of the provided answers",
+						"When the maximum number of iterations is reached",
+						"When the maximum number of outliers is reached",
+						"When the threshold parameter is exceeded"
+					],
+					"answer": "B",
+					"note": "It can also stop early when the fit is good enough, e.g. when enough inliers are found."
+				},
+				{
+					"question": "What does RANSAC stand for?",
+					"options": [
+						"RANdom Squared Average Correction",
+						"RANked SAmple Classification",
+						"Robust ANalysis of Sampled Approximate Coefficients",
+						"RANdom SAmple Consensus"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "In one RANSAC iteration, what is done after a model is fitted to the random subset?",
+					"options": [
+						"All points are removed from the dataset",
+						"A new feature is added",
+						"All points within the threshold distance are counted as inliers, and the model is scored by its inliers",
+						"The learning rate is reduced"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which model does RANSAC return at the end?",
+					"options": [
+						"The model with the most outliers",
+						"The average of all fitted models",
+						"The model with the most inliers (or best inlier score), usually refitted on all its inliers",
+						"The model from the last iteration"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What happens if the residual threshold in RANSAC is set too large?",
+					"options": [
+						"The algorithm can't terminate",
+						"All points become outliers",
+						"Outliers are counted as inliers, so the fit is again influenced by them",
+						"The model becomes non-linear"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What happens if the residual threshold in RANSAC is set too small?",
+					"options": [
+						"The number of iterations becomes zero",
+						"The slope is always zero",
+						"Every point becomes an inlier",
+						"Even good points are treated as outliers, so the model is fitted on very few points"
+					],
+					"answer": "D"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-linreg",
+			"name": "Linear regression basics",
+			"group": "Additional additional questions",
+			"description": "6 from the additional additional questions, then 6 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the primary objective of linear regression analysis?",
+					"options": [
+						"To estimate the probability of the outcome variable",
+						"To identify the relationship between the input and outcome variables",
+						"To determine the causality between the input and outcome variables"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "In linear regression, what is the difference between the dependent variable and the independent variable?",
+					"options": [
+						"The dependent variable is the variable being predicted, while the independent variable is a predictor variable.",
+						"The dependent variable and independent variable are interchangeable terms in linear regression.",
+						"The dependent variable is the input variable, while the independent variable is the output variable."
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the difference between simple linear regression and multiple linear regression?",
+					"options": [
+						"Simple linear regression is only suitable for linear relationships, while multiple linear regression can handle nonlinear relationships.",
+						"Simple linear regression is more accurate than multiple linear regression.",
+						"Simple linear regression is used for classification, while multiple linear regression is used for regression analysis.",
+						"Simple linear regression involves only one independent variable, while multiple linear regression involves multiple independent variables."
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is the least-squares method in linear regression?",
+					"options": [
+						"A method for determining the R-squared value of the regression analysis.",
+						"A method for determining the correlation coefficient between the input and output variables.",
+						"A method for determining the p-value of the regression analysis.",
+						"A method for determining the best-fit line by minimizing the sum of the squared residuals."
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is the purpose of the coefficient of determination (R-squared) in linear regression?",
+					"options": [
+						"To determine the standard error of the regression analysis.",
+						"To determine the p-value of the regression analysis.",
+						"To determine the correlation coefficient between the input and output variables.",
+						"To measure the proportion of the variation in the dependent variable that is explained by the independent variable."
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is a residual in linear regression?",
+					"options": [
+						"A residual is the difference between the observed (actual) value and the predicted value from the model.",
+						"A residual is the difference between the dependent and independent variables.",
+						"A residual is the difference between the predicted value and the independent variable."
+					],
+					"answer": "A"
+				},
+				{
+					"question": "In simple linear regression $\\hat y = w_0 + w_1 x$, what does $w_1$ mean?",
+					"options": [
+						"The predicted $y$ when $x = 0$",
+						"The error of the model",
+						"The correlation between $x$ and $y$",
+						"The change in the predicted $y$ when $x$ increases by one unit"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is the value of $R^2$ for a model that always predicts the mean of the training targets?",
+					"options": [
+						"−1",
+						"0",
+						"0.5",
+						"1"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What does it mean if $R^2$ on the test set is negative?",
+					"options": [
+						"This is impossible",
+						"The model is perfect",
+						"The model predicts worse than just predicting the mean of the targets",
+						"The slope is negative"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What should a residual plot look like for a good linear regression model?",
+					"options": [
+						"All residuals are positive",
+						"The residuals are randomly scattered around zero without any pattern",
+						"The residuals form a clear curve",
+						"The residuals lie on a straight increasing line"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is the mean squared error (MSE)?",
+					"options": [
+						"The largest residual squared",
+						"The squared correlation coefficient",
+						"The sum of the absolute residuals",
+						"The average of the squared residuals, $\\frac{1}{n}\\sum_i (y_i - \\hat y_i)^2$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Why is linear regression sensitive to outliers?",
+					"options": [
+						"Because it uses the median",
+						"It is not sensitive to outliers",
+						"The squared residuals make points far from the line count much more, so they pull the line towards them",
+						"Because it ignores points far from the mean"
+					],
+					"answer": "C"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,1848 @@
+{
+	"categories": [
+		{
+			"id": "math123-teori-det",
+			"name": "Determinanter (3.1–3.2)",
+			"group": "Lineær algebra",
+			"description": "Radoperasjoner, regneregler, invertibilitet og volum.",
+			"questions": [
+				{
+					"question": "Hva skjer med determinanten når du bytter om to rader i en matrise?",
+					"options": [
+						"Den blir $0$",
+						"Den ganges med $2$",
+						"Den er uendret",
+						"Den skifter fortegn"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva skjer med determinanten når du legger et multiplum av én rad til en annen rad?",
+					"options": [
+						"Den ganges med multiplumet",
+						"Den er uendret",
+						"Den skifter fortegn",
+						"Den blir $0$"
+					],
+					"answer": "B",
+					"note": "Dette er grunnen til at radreduksjon er en effektiv måte å regne ut determinanter på."
+				},
+				{
+					"question": "Hva er determinanten til en trekantmatrise?",
+					"options": [
+						"Produktet av elementene i første rad",
+						"Alltid $0$",
+						"Summen av diagonalelementene",
+						"Produktet av diagonalelementene"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "For $n\\times n$-matriser $A$ og $B$, hva er $\\det(AB)$?",
+					"options": [
+						"$\\det A+\\det B$",
+						"Ingen generell sammenheng",
+						"$\\det A\\cdot\\det B$",
+						"$\\det A/\\det B$"
+					],
+					"answer": "C",
+					"note": "Merk at $\\det(A+B)$ derimot ikke har noen tilsvarende regel."
+				},
+				{
+					"question": "Hva er $\\det(kA)$ når $A$ er en $n\\times n$-matrise?",
+					"options": [
+						"$k^n\\det A$",
+						"$nk\\det A$",
+						"$k+\\det A$",
+						"$k\\det A$"
+					],
+					"answer": "A",
+					"note": "Hver av de $n$ radene ganges med $k$, og hver radskalering ganger determinanten med $k$."
+				},
+				{
+					"question": "Hva betyr det at $\\det A = 0$ for en kvadratisk matrise $A$?",
+					"options": [
+						"$A$ har en pivot i hver kolonne",
+						"Kolonnene i $A$ er lineært uavhengige",
+						"$A\\vec x = \\vec 0$ har ikke-trivielle løsninger",
+						"$A$ er invertibel"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva måler $|\\det A|$ geometrisk når $A$ er en $3\\times 3$-matrise?",
+					"options": [
+						"Vinkelen mellom kolonnene",
+						"Lengden av den lengste kolonnen",
+						"Volumet av parallellepipedet utspent av kolonnene i $A$",
+						"Summen av lengdene til kolonnene"
+					],
+					"answer": "C",
+					"note": "Mer generelt ganger den lineære avbildningen $\\vec x\\mapsto A\\vec x$ alle volumer med $|\\det A|$."
+				},
+				{
+					"question": "En matrise har to like kolonner. Hva kan du si om determinanten uten å regne?",
+					"options": [
+						"Den er negativ",
+						"Den er $1$",
+						"Det avhenger av de andre kolonnene",
+						"Den er $0$, fordi kolonnene er lineært avhengige"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"$\\det(A^T) = \\det A$",
+						"$\\det(A+B) = \\det A + \\det B$ for alle $n\\times n$-matriser",
+						"Hvis $A$ har en rad med bare nuller, er $\\det A = 0$",
+						"$\\det(A^{-1}) = -\\det A$",
+						"Kofaktorutvikling gir samme svar uansett hvilken rad eller kolonne du utvikler langs"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						false,
+						true
+					],
+					"note": "Riktig regel for den inverse er $\\det(A^{-1}) = 1/\\det A$."
+				}
+			]
+		},
+		{
+			"id": "math123-teori-eigen",
+			"name": "Egenverdier og egenvektorer (5.1–5.3)",
+			"group": "Lineær algebra",
+			"description": "Definisjon, karakteristisk likning og diagonalisering.",
+			"questions": [
+				{
+					"question": "Hva betyr det at $\\lambda$ er en egenverdi til $A$?",
+					"options": [
+						"$A\\vec x = \\lambda\\vec x$ har løsningen $\\vec x = \\vec 0$",
+						"$\\lambda$ er et diagonalelement i $A$",
+						"$A\\vec x = \\lambda\\vec x$ har en løsning $\\vec x\\neq\\vec 0$",
+						"$\\det A = \\lambda$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hvorfor krever vi at en egenvektor er forskjellig fra nullvektoren?",
+					"options": [
+						"Fordi nullvektoren ikke ligger i $\\mathbb R^n$",
+						"Det kreves ikke, nullvektoren er alltid en egenvektor",
+						"Fordi $A\\vec 0$ ikke er definert",
+						"Fordi $A\\vec 0 = \\lambda\\vec 0$ gjelder for alle $\\lambda$, så definisjonen ville blitt meningsløs"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvilken likning bestemmer egenverdiene til $A$?",
+					"options": [
+						"$\\det A = \\lambda$",
+						"$(A-\\lambda I)\\vec x = \\vec b$",
+						"$\\det(A-\\lambda I) = 0$",
+						"$A - \\lambda I = 0$"
+					],
+					"answer": "C",
+					"note": "$A\\vec x = \\lambda\\vec x \\iff (A-\\lambda I)\\vec x = \\vec 0$, som har ikke-trivielle løsninger nøyaktig når $A-\\lambda I$ er singulær."
+				},
+				{
+					"question": "Hva er egenrommet til $A$ for egenverdien $\\lambda$?",
+					"options": [
+						"$\\operatorname{Nul}(A-\\lambda I)$: alle egenvektorer for $\\lambda$ sammen med nullvektoren",
+						"$\\operatorname{Col}(A-\\lambda I)$",
+						"Mengden av alle egenverdier til $A$",
+						"Mengden av alle egenvektorer til $A$, for alle egenverdier"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Når er $\\lambda = 0$ en egenverdi til $A$?",
+					"options": [
+						"Nøyaktig når $A$ er invertibel",
+						"Nøyaktig når $A$ ikke er invertibel",
+						"Aldri",
+						"Nøyaktig når $A$ er symmetrisk"
+					],
+					"answer": "B",
+					"note": "$\\lambda=0$ er egenverdi $\\iff A\\vec x = \\vec 0$ har ikke-triviell løsning $\\iff \\det A = 0$."
+				},
+				{
+					"question": "Hva er egenverdiene til en trekantmatrise?",
+					"options": [
+						"Diagonalelementene",
+						"Summen og produktet av diagonalelementene",
+						"Elementene i første rad",
+						"Alltid $0$ og $1$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva vet du om egenvektorer $\\vec v_1,\\dots,\\vec v_k$ som hører til ulike egenverdier?",
+					"options": [
+						"De er lineært uavhengige",
+						"De har alltid lengde $1$",
+						"De er parallelle",
+						"De er alltid ortogonale"
+					],
+					"answer": "A",
+					"note": "Ortogonale er de bare garantert å være når matrisen er symmetrisk."
+				},
+				{
+					"question": "Når er en $n\\times n$-matrise $A$ diagonaliserbar?",
+					"options": [
+						"Alltid",
+						"Nøyaktig når alle egenverdiene er forskjellige fra $0$",
+						"Nøyaktig når $A$ er invertibel",
+						"Nøyaktig når $A$ har $n$ lineært uavhengige egenvektorer"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "I diagonaliseringen $A = PDP^{-1}$, hva er kolonnene i $P$?",
+					"options": [
+						"Lineært uavhengige egenvektorer til $A$, i samme rekkefølge som egenverdiene på diagonalen i $D$",
+						"Radene i $A$",
+						"Egenverdiene til $A$",
+						"Pivotkolonnene i $A$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hvorfor er diagonalisering nyttig for å regne ut $A^k$?",
+					"options": [
+						"Fordi $A^k = P^kD^kP^{-k}$ uten forenkling",
+						"Fordi $A^k = PD^kP^{-1}$, og $D^k$ får du ved å opphøye hvert diagonalelement i $k$",
+						"Fordi $D^k = D$ for alle $k$",
+						"Fordi $A^k = kA$"
+					],
+					"answer": "B"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"En $n\\times n$-matrise med $n$ ulike egenverdier er diagonaliserbar",
+						"Alle diagonaliserbare matriser har $n$ ulike egenverdier",
+						"Summen av egenverdiene (med multiplisitet) er lik sporet, summen av diagonalelementene",
+						"Produktet av egenverdiene (med multiplisitet) er lik $\\det A$",
+						"En invertibel matrise er alltid diagonaliserbar"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						true,
+						false
+					],
+					"note": "Identitetsmatrisen er diagonaliserbar med bare én egenverdi. Matrisen $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$ er invertibel, men ikke diagonaliserbar."
+				}
+			]
+		},
+		{
+			"id": "math123-teori-eigvec",
+			"name": "Komplekse egenverdier (5.5)",
+			"group": "Lineær algebra",
+			"description": "Konjugerte par, rotasjon og skalering.",
+			"questions": [
+				{
+					"question": "$A$ er en reell matrise med egenverdi $\\lambda = a+bi$ og egenvektor $\\vec v$. Hva vet du da?",
+					"options": [
+						"$a$ må være $0$",
+						"$\\bar\\lambda = a-bi$ er også en egenverdi, med egenvektor $\\bar{\\vec v}$",
+						"$\\vec v$ er en reell vektor",
+						"$-\\lambda$ er også en egenverdi"
+					],
+					"answer": "B",
+					"note": "Ta kompleks konjugasjon av $A\\vec v = \\lambda\\vec v$: siden $A$ er reell, får du $A\\bar{\\vec v} = \\bar\\lambda\\bar{\\vec v}$."
+				},
+				{
+					"question": "En reell $2\\times 2$-matrise har egenverdiene $a\\pm bi$ med $b\\neq 0$. Hvilken matrise er den similær med?",
+					"options": [
+						"$C = \\begin{bmatrix} a & -b \\\\ b & a\\end{bmatrix}$",
+						"$\\begin{bmatrix} a & 0 \\\\ 0 & b\\end{bmatrix}$",
+						"$\\begin{bmatrix} a & b \\\\ b & a\\end{bmatrix}$",
+						"$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1\\end{bmatrix}$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Avbildningen $\\vec x\\mapsto C\\vec x$ med $C = \\begin{bmatrix} a & -b \\\\ b & a\\end{bmatrix}$ er geometrisk sett en …",
+					"options": [
+						"rotasjon sammensatt med en skalering med faktor $r = |\\lambda| = \\sqrt{a^2+b^2}$",
+						"projeksjon på $x$-aksen",
+						"skjærtransformasjon",
+						"speiling om en linje"
+					],
+					"answer": "A",
+					"note": "Rotasjonsvinkelen $\\varphi$ er argumentet til $\\lambda = a+bi$."
+				},
+				{
+					"question": "Hvorfor holder det å bruke én rad av $A-\\lambda I$ når du finner egenvektoren til en kompleks egenverdi for en $2\\times 2$-matrise?",
+					"options": [
+						"Fordi egenvektoren alltid er $(1, i)$",
+						"Fordi den andre raden alltid er null",
+						"Fordi $\\det(A-\\lambda I) = 0$, så de to radene er (komplekse) multipler av hverandre",
+						"Det holder ikke, man må alltid bruke begge radene"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva er egenverdiene til en rotasjonsmatrise $\\begin{bmatrix}\\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi\\end{bmatrix}$ med $0<\\varphi<\\pi$?",
+					"options": [
+						"$e^{\\pm i\\varphi} = \\cos\\varphi \\pm i\\sin\\varphi$, begge med absoluttverdi $1$",
+						"$\\cos\\varphi$ og $\\sin\\varphi$",
+						"$1$ og $-1$",
+						"$\\pm\\varphi$"
+					],
+					"answer": "A",
+					"note": "$|\\lambda| = 1$ betyr at det ikke skjer noen skalering, bare rotasjon."
+				},
+				{
+					"question": "Hvorfor har en reell $3\\times 3$-matrise alltid minst én reell egenverdi?",
+					"options": [
+						"Fordi alle $3\\times 3$-matriser er symmetriske",
+						"Fordi determinanten alltid er reell",
+						"Det stemmer ikke, alle tre kan være ikke-reelle",
+						"Det karakteristiske polynomet har grad 3, og et reelt polynom av odde grad har alltid et reelt nullpunkt"
+					],
+					"answer": "D",
+					"note": "Ikke-reelle egenverdier kommer i konjugerte par, så de kan bare utgjøre et partall av dem."
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Ikke-reelle egenverdier til en reell matrise kommer i konjugerte par",
+						"En reell $2\\times 2$-matrise med ikke-reelle egenverdier har en reell egenvektor",
+						"$|a+bi| = \\sqrt{a^2+b^2}$",
+						"Hvis $|\\lambda|>1$, går punktene $A^k\\vec x_0$ i en spiral utover",
+						"En kompleks egenverdi betyr at matrisen ikke kan ha reelle elementer"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						true,
+						false
+					]
+				}
+			]
+		},
+		{
+			"id": "math123-teori-dds",
+			"name": "Diskrete dynamiske systemer (5.6)",
+			"group": "Lineær algebra",
+			"description": "Attraktorer, sadelpunkter, langtidsoppførsel og Markovkjeder.",
+			"questions": [
+				{
+					"question": "$A$ har egenvektorbasis $\\vec v_1,\\dots,\\vec v_n$ og $\\vec x_0 = c_1\\vec v_1+\\dots+c_n\\vec v_n$. Hva er $\\vec x_k = A^k\\vec x_0$?",
+					"options": [
+						"$c_1e^{\\lambda_1k}\\vec v_1 + \\dots + c_ne^{\\lambda_nk}\\vec v_n$",
+						"$c_1^k\\vec v_1 + \\dots + c_n^k\\vec v_n$",
+						"$c_1\\lambda_1^k\\vec v_1 + \\dots + c_n\\lambda_n^k\\vec v_n$",
+						"$k(c_1\\lambda_1\\vec v_1 + \\dots + c_n\\lambda_n\\vec v_n)$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Alle egenverdiene til $A$ oppfyller $|\\lambda|<1$. Hva er origo for systemet $\\vec x_{k+1} = A\\vec x_k$?",
+					"options": [
+						"Et sadelpunkt",
+						"En attraktor: alle baner går mot $\\vec 0$",
+						"Et sentrum",
+						"En repellor"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "$A$ er $2\\times 2$ med egenverdier $|\\lambda_1|>1$ og $|\\lambda_2|<1$. Hva er origo?",
+					"options": [
+						"Et sentrum",
+						"Et sadelpunkt",
+						"En attraktor",
+						"En repellor"
+					],
+					"answer": "B",
+					"note": "Banene trekkes inn langs egenvektoren for $\\lambda_2$ og skyves ut langs egenvektoren for $\\lambda_1$."
+				},
+				{
+					"question": "Hva bestemmer langtidsoppførselen til $\\vec x_k$ når $c_1\\neq 0$ og $|\\lambda_1|$ er strengt størst?",
+					"options": [
+						"Egenverdien med minst absoluttverdi",
+						"Bare startvektoren",
+						"Leddet $c_1\\lambda_1^k\\vec v_1$ dominerer, så $\\vec x_k$ peker etter hvert omtrent i retning $\\vec v_1$",
+						"Summen av alle egenverdiene"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva kjennetegner en stokastisk matrise?",
+					"options": [
+						"Ikke-negative elementer, og hver kolonne summerer til $1$",
+						"Hver rad summerer til $0$",
+						"Determinanten er $1$",
+						"Den er symmetrisk"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hvorfor har en stokastisk matrise $P$ alltid egenverdien $1$?",
+					"options": [
+						"Fordi $\\det P = 1$",
+						"Fordi diagonalelementene er $1$",
+						"Fordi $P$ er invertibel",
+						"Kolonnene i $P$ summerer til $1$, så $P^T$ har egenvektor $(1,\\dots,1)$ med egenverdi $1$, og $P$ og $P^T$ har samme egenverdier"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva er en likevektsvektor (stasjonær fordeling) $\\vec q$ for en stokastisk matrise $P$?",
+					"options": [
+						"En vektor med $P\\vec q = \\vec 0$",
+						"Den første kolonnen i $P$",
+						"En sannsynlighetsvektor med $P\\vec q = \\vec q$, altså en egenvektor for $\\lambda = 1$ skalert slik at elementene summerer til $1$",
+						"En egenvektor for den minste egenverdien"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva sier teoremet om regulære stokastiske matriser?",
+					"options": [
+						"$P$ har en entydig likevektsvektor $\\vec q$, og $\\vec x_k\\to\\vec q$ for enhver startfordeling $\\vec x_0$",
+						"Grensen avhenger av $\\vec x_0$",
+						"$\\vec x_k\\to\\vec 0$",
+						"$\\vec x_k$ svinger periodisk for alltid"
+					],
+					"answer": "A",
+					"note": "$P$ er regulær når en potens $P^k$ bare har positive elementer."
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Hvis alle $|\\lambda|>1$, er origo en repellor",
+						"Fortegnet til $\\lambda$ (ikke absoluttverdien) avgjør om $\\lambda^k$ vokser eller avtar",
+						"En negativ egenverdi $\\lambda$ gjør at komponenten langs $\\vec v$ skifter fortegn i hvert steg",
+						"Elementene i en sannsynlighetsvektor er ikke-negative og summerer til $1$"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						true
+					],
+					"note": "I det diskrete tilfellet er det $|\\lambda|$ som betyr noe. I det kontinuerlige tilfellet $\\vec x' = A\\vec x$ er det fortegnet til (realdelen av) $\\lambda$."
+				}
+			]
+		},
+		{
+			"id": "math123-teori-sys",
+			"name": "Systemer av differensiallikninger og Eulers metode (5.7)",
+			"group": "Lineær algebra",
+			"description": "Egenfunksjoner, klassifisering av origo og Eulers metode.",
+			"questions": [
+				{
+					"question": "$A\\vec v = \\lambda\\vec v$. Hvilken funksjon løser da $\\vec x' = A\\vec x$?",
+					"options": [
+						"$\\vec x(t) = e^{\\lambda t}\\vec v$",
+						"$\\vec x(t) = \\lambda^t\\vec v$",
+						"$\\vec x(t) = \\lambda t\\vec v$",
+						"$\\vec x(t) = e^{t}\\lambda\\vec v$"
+					],
+					"answer": "A",
+					"note": "$\\vec x' = \\lambda e^{\\lambda t}\\vec v = e^{\\lambda t}A\\vec v = A\\vec x$."
+				},
+				{
+					"question": "$A$ er $2\\times 2$ med reelle, ulike egenverdier $\\lambda_1,\\lambda_2$ og egenvektorer $\\vec v_1,\\vec v_2$. Hva er den generelle løsningen av $\\vec x' = A\\vec x$?",
+					"options": [
+						"$\\vec x(t) = c_1\\lambda_1^t\\vec v_1 + c_2\\lambda_2^t\\vec v_2$",
+						"$\\vec x(t) = e^{(\\lambda_1+\\lambda_2)t}(\\vec v_1+\\vec v_2)$",
+						"$\\vec x(t) = c_1\\vec v_1 + c_2\\vec v_2$",
+						"$\\vec x(t) = c_1e^{\\lambda_1t}\\vec v_1 + c_2e^{\\lambda_2t}\\vec v_2$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva bestemmer konstantene $c_1, c_2$ i den generelle løsningen?",
+					"options": [
+						"Egenverdiene",
+						"Startbetingelsen $\\vec x(0)$, siden $\\vec x(0) = c_1\\vec v_1 + c_2\\vec v_2$",
+						"De kan velges fritt og påvirker ikke løsningen",
+						"Determinanten til $A$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "For $\\vec x' = A\\vec x$ har $A$ to negative reelle egenverdier. Hva er origo?",
+					"options": [
+						"Et sadelpunkt",
+						"Et sentrum",
+						"En repellor",
+						"En attraktor (stabil)"
+					],
+					"answer": "D",
+					"note": "$e^{\\lambda t}\\to 0$ når $\\lambda<0$."
+				},
+				{
+					"question": "For $\\vec x' = A\\vec x$ har $A$ én positiv og én negativ egenverdi. Hva er origo?",
+					"options": [
+						"En repellor",
+						"En attraktor",
+						"Et sadelpunkt",
+						"Et sentrum"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "For $\\vec x' = A\\vec x$ har $A$ egenverdiene $a\\pm bi$ med $b\\neq0$. Hvordan ser banene ut når $a<0$?",
+					"options": [
+						"De er rette linjer gjennom origo",
+						"De er lukkede ellipser rundt origo",
+						"De spiraler utover",
+						"De spiraler innover mot origo"
+					],
+					"answer": "D",
+					"note": "$a>0$ gir spiral utover, og $a=0$ gir et sentrum med lukkede baner."
+				},
+				{
+					"question": "Hva er forskjellen på stabilitetskriteriet for $\\vec x_{k+1} = A\\vec x_k$ og $\\vec x' = A\\vec x$?",
+					"options": [
+						"Diskret: $\\lambda<0$. Kontinuerlig: $|\\lambda|<1$",
+						"Det er ingen forskjell, begge krever $|\\lambda|<1$",
+						"Diskret: $|\\lambda|<1$ gir attraktor. Kontinuerlig: $\\operatorname{Re}\\lambda<0$ gir attraktor",
+						"Begge krever $\\lambda<0$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hvilken formel brukes i Eulers metode for $\\vec x' = \\vec f(t,\\vec x)$ med steglengde $h$?",
+					"options": [
+						"$\\vec x_{k+1} = \\vec x_k + \\vec f(t_k + h,\\vec x_k)$",
+						"$\\vec x_{k+1} = \\vec x_k + h\\,\\vec f(t_k,\\vec x_k)$",
+						"$\\vec x_{k+1} = h\\,\\vec f(t_k,\\vec x_k)$",
+						"$\\vec x_{k+1} = \\vec x_k\\,e^{h}$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva gjør Eulers metode geometrisk i hvert steg?",
+					"options": [
+						"Tar gjennomsnittet av start- og sluttpunktet",
+						"Følger tangentretningen (den deriverte i nåværende punkt) en avstand $h$",
+						"Projiserer på en egenvektor",
+						"Følger den eksakte løsningskurven"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva skjer typisk med feilen i Eulers metode når steglengden $h$ halveres?",
+					"options": [
+						"Feilen er uendret",
+						"Den globale feilen blir omtrent halvert (metoden er av første orden)",
+						"Feilen dobles",
+						"Feilen blir omtrent firedelt"
+					],
+					"answer": "B"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"For et sadelpunkt nærmer banene seg origo langs egenvektoren til den negative egenverdien",
+						"For et sentrum (rent imaginære egenverdier) går løsningene mot origo",
+						"$\\vec x(t) = \\vec 0$ er alltid en løsning av $\\vec x' = A\\vec x$",
+						"Eulers metode gir den eksakte løsningen hvis $h$ er liten nok"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						false
+					]
+				}
+			]
+		},
+		{
+			"id": "math123-teori-orto",
+			"name": "Indreprodukt, ortogonalitet og projeksjoner (6.1–6.3)",
+			"group": "Lineær algebra",
+			"description": "Ortogonale komplement, ortogonale baser og beste tilnærming.",
+			"questions": [
+				{
+					"question": "Hva betyr $\\vec u\\cdot\\vec v = 0$?",
+					"options": [
+						"$\\vec u$ og $\\vec v$ er parallelle",
+						"$\\vec u$ og $\\vec v$ har samme lengde",
+						"$\\vec u$ eller $\\vec v$ er nullvektoren",
+						"$\\vec u$ og $\\vec v$ er ortogonale"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvordan henger skalarproduktet sammen med vinkelen $\\theta$ mellom $\\vec u$ og $\\vec v$?",
+					"options": [
+						"$\\vec u\\cdot\\vec v = \\|\\vec u\\|\\,\\|\\vec v\\|\\cos\\theta$",
+						"$\\vec u\\cdot\\vec v = \\|\\vec u\\|\\,\\|\\vec v\\|\\sin\\theta$",
+						"$\\vec u\\cdot\\vec v = \\cos\\theta$",
+						"$\\vec u\\cdot\\vec v = \\|\\vec u\\|+\\|\\vec v\\|\\cos\\theta$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva er det ortogonale komplementet $W^\\perp$ til et underrom $W$?",
+					"options": [
+						"Mengden av alle vektorer som er ortogonale på alle vektorer i $W$",
+						"Mengden av enhetsvektorer i $W$",
+						"Alle vektorer som er ortogonale på minst én vektor i $W$",
+						"Alle vektorer som ikke ligger i $W$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva er $(\\operatorname{Row}A)^\\perp$?",
+					"options": [
+						"$\\operatorname{Nul}A^T$",
+						"$\\operatorname{Nul}A$",
+						"$\\operatorname{Col}A$",
+						"$\\operatorname{Row}A^T$"
+					],
+					"answer": "B",
+					"note": "$A\\vec x = \\vec 0$ betyr nettopp at $\\vec x$ er ortogonal på hver rad. Tilsvarende er $(\\operatorname{Col}A)^\\perp = \\operatorname{Nul}A^T$."
+				},
+				{
+					"question": "$W$ er et underrom av $\\mathbb R^n$. Hva er $\\dim W + \\dim W^\\perp$?",
+					"options": [
+						"$0$",
+						"$n$",
+						"$\\dim W$",
+						"$2n$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva vet du om en ortogonal mengde av nullforskjellige vektorer?",
+					"options": [
+						"Den er lineært uavhengig",
+						"Den kan være lineært avhengig",
+						"Alle vektorene har lengde $1$",
+						"Den utspenner alltid hele $\\mathbb R^n$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "$\\{\\vec u_1,\\dots,\\vec u_p\\}$ er en ortogonal basis for $W$ og $\\vec y\\in W$. Hva er koordinaten $c_j$ i $\\vec y = c_1\\vec u_1+\\dots+c_p\\vec u_p$?",
+					"options": [
+						"$c_j = \\vec y\\cdot\\vec u_j$ uansett lengden til $\\vec u_j$",
+						"$c_j = \\dfrac{\\vec u_j\\cdot\\vec u_j}{\\vec y\\cdot\\vec u_j}$",
+						"$c_j = \\dfrac{\\vec y\\cdot\\vec u_j}{\\vec u_j\\cdot\\vec u_j}$",
+						"Man må alltid løse et likningssystem"
+					],
+					"answer": "C",
+					"note": "Med en ortonormal basis forenkles dette til $c_j = \\vec y\\cdot\\vec u_j$."
+				},
+				{
+					"question": "$\\hat y = \\operatorname{proj}_W\\vec y$. Hva gjelder for $\\vec z = \\vec y - \\hat y$?",
+					"options": [
+						"$\\vec z$ ligger i $W$",
+						"$\\vec z$ ligger i $W^\\perp$",
+						"$\\vec z = \\vec 0$ alltid",
+						"$\\vec z$ er parallell med $\\vec y$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva sier teoremet om beste tilnærming?",
+					"options": [
+						"$\\operatorname{proj}_W\\vec y$ er punktet i $W$ som ligger nærmest $\\vec y$",
+						"$\\vec y$ er alltid i $W$",
+						"$\\operatorname{proj}_W\\vec y$ er den lengste vektoren i $W$",
+						"Enhver vektor i $W$ er like nær $\\vec y$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva er $\\operatorname{proj}_W\\vec y$ når $\\vec y$ allerede ligger i $W$?",
+					"options": [
+						"Ikke definert",
+						"$\\vec y$",
+						"$\\vec 0$",
+						"$-\\vec y$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "$U$ har ortonormale kolonner. Hvilket utsagn stemmer?",
+					"options": [
+						"$U^TU = I$ og $\\|U\\vec x\\| = \\|\\vec x\\|$ for alle $\\vec x$",
+						"$U\\vec x\\cdot U\\vec y = 0$ for alle $\\vec x, \\vec y$",
+						"$\\det U = 0$",
+						"$UU^T = I$ alltid, også når $U$ ikke er kvadratisk"
+					],
+					"answer": "A",
+					"note": "$UU^T$ er projeksjonsmatrisen på $\\operatorname{Col}U$, og den er bare lik $I$ når $U$ er kvadratisk."
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Projeksjonsformelen $\\operatorname{proj}_W\\vec y = \\sum_j\\frac{\\vec y\\cdot\\vec u_j}{\\vec u_j\\cdot\\vec u_j}\\vec u_j$ fungerer for enhver basis av $W$",
+						"En ortogonal matrise er kvadratisk med ortonormale kolonner, og $U^{-1} = U^T$",
+						"Dekomposisjonen $\\vec y = \\hat y + \\vec z$ med $\\hat y\\in W$ og $\\vec z\\in W^\\perp$ er entydig",
+						"$\\|\\vec u+\\vec v\\|^2 = \\|\\vec u\\|^2+\\|\\vec v\\|^2$ hvis og bare hvis $\\vec u\\perp\\vec v$",
+						"En ortogonal matrise har alltid determinant $1$"
+					],
+					"answer": [
+						false,
+						true,
+						true,
+						true,
+						false
+					],
+					"note": "Projeksjonsformelen krever en ortogonal basis. En ortogonal matrise har determinant $\\pm1$."
+				}
+			]
+		},
+		{
+			"id": "math123-teori-lsq",
+			"name": "Minste kvadraters metode (6.5–6.6)",
+			"group": "Lineær algebra",
+			"description": "Normallikningene og minste kvadraters linje.",
+			"questions": [
+				{
+					"question": "Hva minimerer en minste kvadraters løsning $\\hat x$ av $A\\vec x = \\vec b$?",
+					"options": [
+						"$\\|A\\|$",
+						"$\\|\\vec b - A\\vec x\\|$",
+						"$\\|\\vec b\\|$",
+						"$\\|\\vec x\\|$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva er normallikningene?",
+					"options": [
+						"$A^TA\\hat x = \\vec b$",
+						"$AA^T\\hat x = \\vec b$",
+						"$A^TA\\hat x = A^T\\vec b$",
+						"$A\\hat x = A^T\\vec b$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva er $A\\hat x$ geometrisk?",
+					"options": [
+						"Alltid lik $\\vec b$",
+						"Nullvektoren",
+						"Projeksjonen av $\\vec b$ på $\\operatorname{Nul}A$",
+						"Projeksjonen av $\\vec b$ på $\\operatorname{Col}A$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvor ligger residualvektoren $\\vec b - A\\hat x$?",
+					"options": [
+						"I $(\\operatorname{Col}A)^\\perp = \\operatorname{Nul}A^T$",
+						"I $\\operatorname{Row}A$",
+						"Den er alltid nullvektoren",
+						"I $\\operatorname{Col}A$"
+					],
+					"answer": "A",
+					"note": "Det er nettopp dette som gir normallikningene: $A^T(\\vec b - A\\hat x) = \\vec 0$."
+				},
+				{
+					"question": "Når har minste kvadraters problemet en entydig løsning?",
+					"options": [
+						"Alltid",
+						"Når $\\vec b\\in\\operatorname{Col}A$",
+						"Når kolonnene i $A$ er lineært uavhengige (ekvivalent: $A^TA$ er invertibel)",
+						"Når $A$ har flere kolonner enn rader"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva skjer hvis $\\vec b$ allerede ligger i $\\operatorname{Col}A$?",
+					"options": [
+						"$\\hat x = \\vec 0$",
+						"Minste kvadraters løsning løser $A\\vec x = \\vec b$ eksakt, og feilen er $0$",
+						"Feilen blir $\\|\\vec b\\|$",
+						"Det finnes ingen minste kvadraters løsning"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva er minste kvadraters feil?",
+					"options": [
+						"$\\|A^T\\vec b\\|$",
+						"$\\|\\hat x\\|$",
+						"$\\|\\vec b\\| - \\|A\\hat x\\|$ uten absoluttverdi",
+						"$\\|\\vec b - A\\hat x\\|$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Du tilpasser linjen $y = \\beta_0+\\beta_1x$ til datapunkter $(x_i,y_i)$. Hvordan ser designmatrisen $X$ ut?",
+					"options": [
+						"Bare én kolonne med $x$-verdiene",
+						"En diagonalmatrise med $x$-verdiene",
+						"En kolonne med bare enere og en kolonne med $x$-verdiene",
+						"En kolonne med $x$-verdiene og en kolonne med $y$-verdiene"
+					],
+					"answer": "C",
+					"note": "Rad $i$ er $\\begin{bmatrix}1 & x_i\\end{bmatrix}$, slik at $X\\vec\\beta$ gir $\\beta_0+\\beta_1x_i$."
+				},
+				{
+					"question": "Hva minimerer minste kvadraters linje?",
+					"options": [
+						"Den største avstanden",
+						"Summen av de horisontale avstandene",
+						"Summen av de vinkelrette avstandene til linjen",
+						"Summen av kvadratene av de vertikale avstandene (residualene) $y_i - (\\beta_0+\\beta_1x_i)$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvorfor er tilpasning av en parabel $y = \\beta_0+\\beta_1x+\\beta_2x^2$ fremdeles et lineært minste kvadraters problem?",
+					"options": [
+						"Fordi modellen er lineær i parameterne $\\beta_0,\\beta_1,\\beta_2$",
+						"Det er det ikke, det krever en ikke-lineær metode",
+						"Fordi parabelen alltid går gjennom origo",
+						"Fordi $x^2$ er lineær i $x$"
+					],
+					"answer": "A"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"$A^TA$ er alltid en kvadratisk, symmetrisk matrise",
+						"Hvis kolonnene i $A$ er ortogonale, kan $\\hat x$ finnes komponentvis med $\\hat x_j = \\frac{\\vec b\\cdot\\vec a_j}{\\vec a_j\\cdot\\vec a_j}$",
+						"Minste kvadraters løsning er alltid entydig",
+						"Et overbestemt system (flere likninger enn ukjente) har som regel ingen eksakt løsning"
+					],
+					"answer": [
+						true,
+						true,
+						false,
+						true
+					]
+				}
+			]
+		},
+		{
+			"id": "math123-teori-quad",
+			"name": "Symmetriske matriser og kvadratiske former (7.1–7.3)",
+			"group": "Lineær algebra",
+			"description": "Spektralteoremet, definitthet og hovedakser.",
+			"questions": [
+				{
+					"question": "Hva betyr det at en matrise $A$ er symmetrisk?",
+					"options": [
+						"$A^{-1} = A$",
+						"$A^T = -A$",
+						"$A^T = A$",
+						"$A^2 = I$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva sier spektralteoremet for reelle matriser?",
+					"options": [
+						"$A$ er ortogonalt diagonaliserbar hvis og bare hvis $A$ er symmetrisk",
+						"Alle invertible matriser er symmetriske",
+						"Alle matriser er diagonaliserbare",
+						"$A$ er symmetrisk hvis og bare hvis $\\det A = 1$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva vet du om egenvektorer som hører til ulike egenverdier i en symmetrisk matrise?",
+					"options": [
+						"Ingenting spesielt",
+						"De er ortogonale",
+						"De er like",
+						"De er parallelle"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva gjelder for egenverdiene til en reell symmetrisk matrise?",
+					"options": [
+						"De kommer i konjugerte par med ikke-null imaginærdel",
+						"De er alle positive",
+						"De er alle forskjellige",
+						"De er alle reelle"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "$Q(\\vec x) = \\vec x^TA\\vec x$ med $A$ symmetrisk. Hvordan får du elementet $a_{12}$ fra koeffisienten til $x_1x_2$ i $Q$?",
+					"options": [
+						"$a_{12}$ er lik koeffisienten til $x_1x_2$",
+						"$a_{12} = a_{21}$ er halvparten av koeffisienten til $x_1x_2$",
+						"$a_{12}$ er alltid $0$",
+						"$a_{12}$ er det dobbelte av koeffisienten"
+					],
+					"answer": "B",
+					"note": "Kryssleddet $x_1x_2$ kommer både fra $a_{12}x_1x_2$ og $a_{21}x_2x_1$."
+				},
+				{
+					"question": "Når er en kvadratisk form $Q(\\vec x) = \\vec x^TA\\vec x$ positiv definitt?",
+					"options": [
+						"Når minst én egenverdi er positiv",
+						"Når $\\det A>0$",
+						"Når alle elementene i $A$ er positive",
+						"Når alle egenverdiene til $A$ er positive"
+					],
+					"answer": "D",
+					"note": "For en $2\\times2$-matrise er $\\det A>0$ ikke nok: begge egenverdiene kan være negative."
+				},
+				{
+					"question": "Når er en kvadratisk form indefinitt?",
+					"options": [
+						"Når $A$ har både positive og negative egenverdier",
+						"Når $A$ har en egenverdi lik $0$",
+						"Når $A$ ikke er invertibel",
+						"Når alle egenverdiene er negative"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva oppnår du med hovedaksetransformasjonen $\\vec x = P\\vec y$, der $P$ er ortogonal og diagonaliserer $A$?",
+					"options": [
+						"$Q$ blir null for alle $\\vec y$",
+						"Den kvadratiske formen blir $\\lambda_1y_1^2+\\dots+\\lambda_ny_n^2$, uten kryssledd",
+						"Alle egenverdiene blir $1$",
+						"Formen blir lineær"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva er maksimum av $\\vec x^TA\\vec x$ under bibetingelsen $\\|\\vec x\\| = 1$ ($A$ symmetrisk)?",
+					"options": [
+						"Den største diagonalverdien i $A$",
+						"Den største egenverdien til $A$, oppnådd i en tilhørende enhetsegenvektor",
+						"Summen av egenverdiene",
+						"$\\det A$"
+					],
+					"answer": "B",
+					"note": "Tilsvarende er minimum den minste egenverdien."
+				},
+				{
+					"question": "Hva er spektraldekomposisjonen av en symmetrisk matrise $A$ med ortonormale egenvektorer $\\vec u_i$?",
+					"options": [
+						"$A = \\vec u_1+\\dots+\\vec u_n$",
+						"$A = \\lambda_1\\vec u_1\\vec u_1^T + \\dots + \\lambda_n\\vec u_n\\vec u_n^T$",
+						"$A = \\lambda_1\\lambda_2\\cdots\\lambda_n I$",
+						"$A = \\lambda_1\\vec u_1^T\\vec u_1 + \\dots + \\lambda_n\\vec u_n^T\\vec u_n$"
+					],
+					"answer": "B",
+					"note": "Hver $\\vec u_i\\vec u_i^T$ er projeksjonsmatrisen på linjen utspent av $\\vec u_i$."
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Hvis $A$ er symmetrisk og $P$ er ortogonal med $A = PDP^T$, så er $P^{-1} = P^T$",
+						"En positiv semidefinitt form har bare egenverdier $\\geq 0$",
+						"En positiv definitt matrise kan ha en egenverdi lik $0$",
+						"Matrisen til en kvadratisk form velges alltid symmetrisk"
+					],
+					"answer": [
+						true,
+						true,
+						false,
+						true
+					]
+				}
+			]
+		},
+		{
+			"id": "math123-teori-svd",
+			"name": "Singulærverdidekomposisjon (7.4)",
+			"group": "Lineær algebra",
+			"description": "Singulærverdier, U, Σ og V, og sammenhengen med rang.",
+			"questions": [
+				{
+					"question": "Hva er singulærverdiene til en $m\\times n$-matrise $A$?",
+					"options": [
+						"Kvadratrøttene av egenverdiene til $A^TA$",
+						"Kvadratene av egenverdiene til $A$",
+						"Egenverdiene til $A$",
+						"Diagonalelementene i $A$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hvorfor er egenverdiene til $A^TA$ aldri negative?",
+					"options": [
+						"For en egenvektor $\\vec v$ er $\\lambda\\|\\vec v\\|^2 = \\vec v^TA^TA\\vec v = \\|A\\vec v\\|^2\\geq 0$",
+						"Det er de ikke alltid",
+						"Fordi $\\det(A^TA) = 1$",
+						"Fordi $A$ alltid har positive elementer"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "I $A = U\\Sigma V^T$, hva er kolonnene i $V$?",
+					"options": [
+						"Egenvektorer til $AA^T$",
+						"Ortonormale egenvektorer til $A$",
+						"Ortonormale egenvektorer til $A^TA$ (høyre singulærvektorer)",
+						"Kolonnene i $A$ normalisert"
+					],
+					"answer": "C",
+					"note": "Kolonnene i $U$ (venstre singulærvektorer) er egenvektorer til $AA^T$, og $\\vec u_i = A\\vec v_i/\\sigma_i$ for $\\sigma_i\\neq0$."
+				},
+				{
+					"question": "Hvilke dimensjoner har $\\Sigma$ når $A$ er $m\\times n$?",
+					"options": [
+						"$r\\times r$ der $r$ er rangen, alltid",
+						"$m\\times m$",
+						"$n\\times n$",
+						"$m\\times n$, samme som $A$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva forteller antallet singulærverdier som er forskjellige fra null?",
+					"options": [
+						"Determinanten til $A$",
+						"Dimensjonen til $\\operatorname{Nul}A$",
+						"Antall rader i $A$",
+						"Rangen til $A$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva er den største singulærverdien $\\sigma_1$ geometrisk?",
+					"options": [
+						"Lengden av den første kolonnen i $A$",
+						"Maksimum av $\\|A\\vec x\\|$ over alle enhetsvektorer $\\vec x$",
+						"Minimum av $\\|A\\vec x\\|$ over alle enhetsvektorer",
+						"Antall pivoter i $A$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "$A$ er $2\\times 5$. Hvorfor lønner det seg å regne med $AA^T$ i stedet for $A^TA$?",
+					"options": [
+						"$AA^T$ er $2\\times2$, og $A^TA$ og $AA^T$ har de samme egenverdiene som er forskjellige fra null",
+						"$AA^T$ er alltid diagonal",
+						"$A^TA$ har ingen egenverdier",
+						"Det gir andre singulærverdier, som er de riktige"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva skjer med enhetssirkelen under avbildningen $\\vec x\\mapsto A\\vec x$ når $A$ er en invertibel $2\\times 2$-matrise?",
+					"options": [
+						"Den avbildes på en ellipse med halvakser $\\sigma_1$ og $\\sigma_2$",
+						"Den blir uendret",
+						"Den avbildes på et kvadrat",
+						"Den avbildes på en sirkel med radius $\\det A$"
+					],
+					"answer": "A"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Alle matriser, også ikke-kvadratiske, har en singulærverdidekomposisjon",
+						"For en symmetrisk matrise er singulærverdiene lik $|\\lambda_i|$",
+						"Singulærverdiene kan være negative",
+						"$\\vec u_1,\\dots,\\vec u_r$ (for $\\sigma_i\\neq 0$) er en ortonormal basis for $\\operatorname{Col}A$",
+						"$\\vec v_{r+1},\\dots,\\vec v_n$ er en ortonormal basis for $\\operatorname{Nul}A$"
+					],
+					"answer": [
+						true,
+						true,
+						false,
+						true,
+						true
+					]
+				}
+			]
+		},
+		{
+			"id": "math123-teori-extr",
+			"name": "Lokale og globale ekstremalverdier (4.7)",
+			"group": "Vektoranalyse",
+			"description": "Kritiske punkter, andrederiverttesten og globale ekstremer.",
+			"questions": [
+				{
+					"question": "Hva er et kritisk punkt for $f(x,y)$?",
+					"options": [
+						"Et punkt der $\\nabla f = \\vec 0$ eller der $\\nabla f$ ikke er definert",
+						"Et punkt der $f_{xx} = 0$",
+						"Et punkt der $f = 0$",
+						"Et punkt på randen av definisjonsmengden"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "$f$ er deriverbar og har et lokalt ekstremum i et indre punkt $(a,b)$. Hva følger?",
+					"options": [
+						"$\\nabla f(a,b) = \\vec 0$",
+						"$D(a,b)<0$",
+						"$f_{xx}(a,b)>0$",
+						"$f(a,b) = 0$"
+					],
+					"answer": "A",
+					"note": "Det omvendte gjelder ikke: et kritisk punkt kan være et sadelpunkt."
+				},
+				{
+					"question": "I andrederiverttesten er $D = f_{xx}f_{yy} - f_{xy}^2$. Hva betyr $D>0$ og $f_{xx}>0$?",
+					"options": [
+						"Testen gir ingen konklusjon",
+						"Lokalt minimum",
+						"Lokalt maksimum",
+						"Sadelpunkt"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva betyr $D>0$ og $f_{xx}<0$?",
+					"options": [
+						"Testen gir ingen konklusjon",
+						"Sadelpunkt",
+						"Lokalt maksimum",
+						"Lokalt minimum"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva betyr $D<0$ i et kritisk punkt?",
+					"options": [
+						"Sadelpunkt",
+						"Lokalt minimum",
+						"Lokalt maksimum",
+						"Testen gir ingen konklusjon"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva betyr $D = 0$ i et kritisk punkt?",
+					"options": [
+						"Lokalt minimum",
+						"Testen gir ingen konklusjon",
+						"Lokalt maksimum",
+						"Sadelpunkt"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hvordan henger andrederiverttesten sammen med Hessematrisen $H = \\begin{bmatrix} f_{xx} & f_{xy} \\\\ f_{xy} & f_{yy}\\end{bmatrix}$?",
+					"options": [
+						"$D$ er sporet til $H$",
+						"$D = \\det H$, og positiv definitt $H$ gir lokalt minimum, negativ definitt gir lokalt maksimum, indefinitt gir sadelpunkt",
+						"$H$ brukes bare for globale ekstremer",
+						"Det er ingen sammenheng"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva sier ekstremalverdisetningen?",
+					"options": [
+						"En deriverbar funksjon på en åpen mengde har alltid et globalt minimum",
+						"En kontinuerlig funksjon på en lukket og begrenset mengde har både et globalt maksimum og et globalt minimum",
+						"Enhver funksjon har et globalt maksimum",
+						"Et kritisk punkt er alltid et globalt ekstremum"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hvordan finner du globale ekstremer for en kontinuerlig $f$ på et lukket og begrenset område $D$?",
+					"options": [
+						"Finn kritiske punkter og velg det med $D>0$",
+						"Sjekk bare hjørnene",
+						"Bruk bare andrederiverttesten",
+						"Finn kritiske punkter i det indre, finn ekstremer på randen (inkludert hjørner), og sammenlign alle funksjonsverdiene"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"I et sadelpunkt øker $f$ i noen retninger og avtar i andre",
+						"Et lokalt minimum er alltid også et globalt minimum",
+						"En kontinuerlig funksjon på hele $\\mathbb R^2$ kan mangle globalt maksimum",
+						"Andrederiverttesten trenger ikke å brukes for å finne globale ekstremer på lukkede, begrensede områder"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						true
+					],
+					"note": "For globale ekstremer på et lukket, begrenset område holder det å sammenligne funksjonsverdiene i alle kandidatpunktene."
+				}
+			]
+		},
+		{
+			"id": "math123-teori-lagr",
+			"name": "Lagrange-multiplikatorer (4.8)",
+			"group": "Vektoranalyse",
+			"description": "Optimering med bibetingelser.",
+			"questions": [
+				{
+					"question": "Hva er den geometriske ideen bak Lagrange-multiplikatorer for å optimere $f$ under $g(x,y) = k$?",
+					"options": [
+						"$f$ og $g$ har samme verdi",
+						"$\\nabla f$ og $\\nabla g$ er ortogonale",
+						"I et ekstremalpunkt er $\\nabla f = \\vec 0$",
+						"I et ekstremalpunkt tangerer en nivåkurve til $f$ kurven $g = k$, så $\\nabla f$ og $\\nabla g$ er parallelle"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvilket likningssystem løser du med Lagranges metode (én bibetingelse)?",
+					"options": [
+						"$\\nabla f\\cdot\\nabla g = 0$",
+						"$\\nabla f = \\lambda\\nabla g$ og $g(x,y) = k$",
+						"$f = \\lambda g$",
+						"$\\nabla f = \\vec 0$ og $\\nabla g = \\vec 0$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hvorfor er $\\nabla g$ normal på kurven $g(x,y) = k$?",
+					"options": [
+						"Det er den ikke",
+						"Gradienten står alltid vinkelrett på nivåkurvene til funksjonen",
+						"Fordi $g$ er lineær",
+						"Fordi $\\lambda\\neq 0$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hvilken forutsetning må holde i punktet for at Lagrange-betingelsen skal være nødvendig?",
+					"options": [
+						"$\\nabla g\\neq\\vec 0$",
+						"$\\lambda>0$",
+						"$\\nabla f\\neq\\vec 0$",
+						"$f$ er lineær"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Lagranges metode gir deg flere kandidatpunkter. Hva gjør du så for å finne maks og min?",
+					"options": [
+						"Bruker andrederiverttesten på $f$",
+						"Velger punktet med $\\lambda = 0$",
+						"Velger punktet med størst $\\lambda$",
+						"Regner ut $f$ i hvert kandidatpunkt og sammenligner verdiene"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvordan ser Lagrange-betingelsen ut med to bibetingelser $g = k$ og $h = c$?",
+					"options": [
+						"$\\nabla f = \\lambda\\nabla g\\cdot\\mu\\nabla h$",
+						"$\\nabla f = \\lambda\\nabla g + \\mu\\nabla h$, sammen med $g = k$ og $h = c$",
+						"$\\nabla f = \\lambda(\\nabla g\\times\\nabla h)$ alltid uten bibetingelser",
+						"$\\nabla g = \\nabla h$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Når er du garantert at maks og min finnes på bibetingelsen $g = k$?",
+					"options": [
+						"Når $\\lambda>0$",
+						"Når $g$ er lineær, for eksempel en rett linje",
+						"Når $f$ er kontinuerlig og mengden $g = k$ er lukket og begrenset (f.eks. en sirkel eller ellipse)",
+						"Alltid"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Du skal finne globale ekstremer av $f$ på en lukket disk. Hvordan kombinerer du metodene?",
+					"options": [
+						"Andrederiverttesten på randen",
+						"Kritiske punkter med $\\nabla f = \\vec 0$ i det indre, Lagrange på randsirkelen, og så sammenligning av alle verdiene",
+						"Bare kritiske punkter i det indre",
+						"Bare Lagrange på randen"
+					],
+					"answer": "B"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Lagrange-multiplikatoren $\\lambda$ kan være negativ",
+						"Alle løsninger av Lagrange-systemet er ekstremalpunkter",
+						"$\\lambda$ kan tolkes som hvor raskt den optimale verdien endrer seg når $k$ endres",
+						"Ved et ekstremalpunkt under bibetingelsen kan $\\nabla f$ være $\\vec 0$"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						true
+					],
+					"note": "$\\nabla f = \\vec 0$ oppfyller $\\nabla f = \\lambda\\nabla g$ med $\\lambda = 0$."
+				}
+			]
+		},
+		{
+			"id": "math123-teori-line",
+			"name": "Vektorfelt, kurveintegraler og konservative felt (6.1–6.3)",
+			"group": "Vektoranalyse",
+			"description": "Skalare kurveintegraler, arbeid og potensialfunksjoner.",
+			"questions": [
+				{
+					"question": "Kurven $C$ er parametrisert ved $\\vec r(t)$, $a\\le t\\le b$. Hva er $ds$?",
+					"options": [
+						"$\\|\\vec r'(t)\\|\\,dt$",
+						"$\\vec r(t)\\,dt$",
+						"$\\vec r'(t)\\,dt$",
+						"$dt$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva gir $\\int_C 1\\,ds$?",
+					"options": [
+						"Arbeidet langs $C$",
+						"Buelengden til $C$",
+						"Alltid $0$",
+						"Arealet under $C$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hvordan regnes arbeidet $\\int_C\\vec F\\cdot d\\vec r$ ut med parametriseringen $\\vec r(t)$?",
+					"options": [
+						"$\\int_a^b\\|\\vec F(\\vec r(t))\\|\\,dt$",
+						"$\\int_a^b\\vec F(t)\\cdot\\vec r(t)\\,dt$",
+						"$\\int_a^b\\vec F(\\vec r(t))\\,\\|\\vec r'(t)\\|\\,dt$",
+						"$\\int_a^b\\vec F(\\vec r(t))\\cdot\\vec r'(t)\\,dt$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva skjer med integralene når du snur orienteringen til $C$?",
+					"options": [
+						"$\\int_C f\\,ds$ skifter fortegn, mens $\\int_C\\vec F\\cdot d\\vec r$ er uendret",
+						"$\\int_C\\vec F\\cdot d\\vec r$ skifter fortegn, mens $\\int_C f\\,ds$ er uendret",
+						"Ingen av dem endres",
+						"Begge skifter fortegn"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva betyr det at et vektorfelt $\\vec F$ er konservativt?",
+					"options": [
+						"$\\vec F = \\nabla\\varphi$ for en skalar potensialfunksjon $\\varphi$",
+						"$\\vec F$ er konstant",
+						"$\\nabla\\cdot\\vec F = 0$",
+						"$\\|\\vec F\\| = 1$ overalt"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva sier fundamentalteoremet for kurveintegraler?",
+					"options": [
+						"$\\int_C\\varphi\\,ds = \\nabla\\varphi$",
+						"$\\int_C\\nabla\\varphi\\cdot d\\vec r = 0$ for alle kurver",
+						"$\\int_C\\vec F\\cdot d\\vec r = \\iint_D\\vec F\\,dA$",
+						"$\\int_C\\nabla\\varphi\\cdot d\\vec r = \\varphi(\\vec r(b)) - \\varphi(\\vec r(a))$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "$\\vec F$ er konservativt og $C$ er en lukket kurve. Hva er $\\oint_C\\vec F\\cdot d\\vec r$?",
+					"options": [
+						"$0$",
+						"Arealet innenfor $C$",
+						"Lengden av $C$",
+						"Det avhenger av kurven"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hvilken test bruker du for å avgjøre om $\\vec F = (P, Q)$ er konservativt på et enkeltsammenhengende område i planet?",
+					"options": [
+						"Sjekk om $P = Q$",
+						"Sjekk om $\\dfrac{\\partial Q}{\\partial x} = \\dfrac{\\partial P}{\\partial y}$",
+						"Sjekk om $P + Q = 0$",
+						"Sjekk om $\\dfrac{\\partial P}{\\partial x} = \\dfrac{\\partial Q}{\\partial y}$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Feltet $\\vec F = \\left(\\dfrac{-y}{x^2+y^2}, \\dfrac{x}{x^2+y^2}\\right)$ oppfyller $Q_x = P_y$, men $\\oint\\vec F\\cdot d\\vec r = 2\\pi$ rundt enhetssirkelen. Hvorfor er det ingen motsigelse?",
+					"options": [
+						"Feltet er konservativt, og integralet er $0$",
+						"Enhetssirkelen er ikke lukket",
+						"Definisjonsmengden (planet uten origo) er ikke enkeltsammenhengende",
+						"$Q_x = P_y$ gjelder ikke egentlig"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hvordan finner du en potensialfunksjon $\\varphi$ for $\\vec F = (P, Q)$?",
+					"options": [
+						"Deriver $P$ med hensyn på $x$ og $Q$ med hensyn på $y$, og legg sammen",
+						"$\\varphi = P + Q$",
+						"$\\varphi = \\|\\vec F\\|$",
+						"Integrer $P$ med hensyn på $x$ og legg til $g(y)$, deriver så med hensyn på $y$ og sammenlign med $Q$ for å bestemme $g$"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Hvis $\\vec F$ står vinkelrett på kurven overalt, er arbeidet langs kurven $0$",
+						"Et konservativt felt gir samme kurveintegral langs alle veier mellom de samme endepunktene",
+						"I rommet: hvis $\\operatorname{curl}\\vec F = \\vec 0$ på hele $\\mathbb R^3$, er $\\vec F$ konservativt",
+						"$\\int_C f\\,ds$ avhenger av hvilken parametrisering av $C$ du velger"
+					],
+					"answer": [
+						true,
+						true,
+						true,
+						false
+					]
+				}
+			]
+		},
+		{
+			"id": "math123-teori-green",
+			"name": "Greens teorem (6.4)",
+			"group": "Vektoranalyse",
+			"description": "Kurveintegral rundt en kurve som dobbeltintegral over området.",
+			"questions": [
+				{
+					"question": "Hva sier Greens teorem?",
+					"options": [
+						"$\\oint_C P\\,dx + Q\\,dy = \\iint_D(P+Q)\\,dA$",
+						"$\\oint_C P\\,dx + Q\\,dy = 0$ for alle lukkede kurver",
+						"$\\oint_C P\\,dx + Q\\,dy = \\iint_D\\left(\\dfrac{\\partial P}{\\partial x} + \\dfrac{\\partial Q}{\\partial y}\\right)dA$",
+						"$\\oint_C P\\,dx + Q\\,dy = \\iint_D\\left(\\dfrac{\\partial Q}{\\partial x} - \\dfrac{\\partial P}{\\partial y}\\right)dA$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvilken orientering må $C$ ha i Greens teorem?",
+					"options": [
+						"Slik at $D$ ligger til høyre",
+						"Orienteringen spiller ingen rolle",
+						"Med klokka",
+						"Positiv orientering: mot klokka, slik at $D$ ligger til venstre når du går langs $C$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva skjer hvis du bruker Greens teorem på en kurve som er orientert med klokka?",
+					"options": [
+						"Du får samme svar",
+						"Teoremet gir $0$",
+						"Du må dele på $2$",
+						"Du får dobbeltintegralet med motsatt fortegn"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvilke krav stiller Greens teorem?",
+					"options": [
+						"$C$ er en stykkevis glatt, enkel, lukket kurve som er rand til $D$, og $P$, $Q$ har kontinuerlige partielle deriverte på et område som inneholder $D$",
+						"$\\vec F = (P,Q)$ må være konservativt",
+						"$D$ må være et rektangel",
+						"$C$ må være en sirkel"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hvilket kurveintegral gir arealet av $D$?",
+					"options": [
+						"$\\oint_C ds$",
+						"$\\tfrac12\\oint_C x\\,dy - y\\,dx$",
+						"$\\oint_C xy\\,dx$",
+						"$\\oint_C x\\,dx + y\\,dy$"
+					],
+					"answer": "B",
+					"note": "$\\oint_C x\\,dy$ og $-\\oint_C y\\,dx$ gir også arealet, fordi $Q_x - P_y = 1$ i alle tre tilfellene."
+				},
+				{
+					"question": "$D$ har et hull. Hvordan må randen orienteres for at Greens teorem skal gjelde?",
+					"options": [
+						"Den ytre randen mot klokka og den indre randen med klokka (så $D$ alltid ligger til venstre)",
+						"Begge mot klokka",
+						"Greens teorem gjelder aldri for områder med hull",
+						"Begge med klokka"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "$\\vec F$ er glatt og $Q_x - P_y = 0$ i hele $D$. Hva er $\\oint_C\\vec F\\cdot d\\vec r$ rundt randen $C$?",
+					"options": [
+						"Det kan ikke avgjøres",
+						"$0$",
+						"$2\\pi$",
+						"Arealet av $D$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Når lønner det seg vanligvis å bruke Greens teorem?",
+					"options": [
+						"Bare når $\\vec F$ er konservativt",
+						"Bare når kurven ikke er lukket",
+						"Når kurven består av mange deler eller integralet blir enklere etter at $Q_x - P_y$ er regnet ut",
+						"Aldri, det er bare en teoretisk sammenheng"
+					],
+					"answer": "C"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Greens teorem kan brukes direkte på en kurve som ikke er lukket",
+						"$Q_x - P_y$ kan tolkes som den skalare curlen (virvlingen) til $\\vec F$ i planet",
+						"For et konservativt felt gir Greens teorem at $\\oint_C\\vec F\\cdot d\\vec r = 0$",
+						"Greens teorem er et spesialtilfelle av Stokes' teorem for flate områder i planet"
+					],
+					"answer": [
+						false,
+						true,
+						true,
+						true
+					],
+					"note": "For en kurve som ikke er lukket kan du ofte lukke den med et ekstra stykke og trekke fra integralet langs dette stykket."
+				}
+			]
+		},
+		{
+			"id": "math123-teori-divcurl",
+			"name": "Divergens og curl (6.5)",
+			"group": "Vektoranalyse",
+			"description": "Tolkning og identiteter.",
+			"questions": [
+				{
+					"question": "Hva slags størrelse er $\\operatorname{div}\\vec F = \\nabla\\cdot\\vec F$?",
+					"options": [
+						"En matrise",
+						"En skalar (et tall i hvert punkt)",
+						"Et kurveintegral",
+						"Et vektorfelt"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva slags størrelse er $\\operatorname{curl}\\vec F = \\nabla\\times\\vec F$?",
+					"options": [
+						"En matrise",
+						"Et vektorfelt",
+						"En skalar",
+						"Et tall som er likt i alle punkter"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva måler divergensen til et strømningsfelt i et punkt?",
+					"options": [
+						"Lengden av feltet",
+						"Hvor fort feltet roterer",
+						"Netto utstrømming per volumenhet: positiv divergens er en kilde, negativ divergens er et sluk",
+						"Arbeidet langs en kurve"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva måler $\\operatorname{curl}\\vec F$ i et punkt?",
+					"options": [
+						"Hvor raskt feltet vokser i lengde",
+						"Krumningen av strømlinjene",
+						"Netto utstrømming",
+						"Rotasjonen (virvlingen) av feltet: retningen er rotasjonsaksen og lengden sier hvor kraftig rotasjonen er"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva er $\\operatorname{curl}(\\nabla f)$ for en glatt skalar funksjon $f$?",
+					"options": [
+						"$\\nabla^2 f$",
+						"$\\vec 0$",
+						"$\\nabla f$",
+						"Det avhenger av $f$"
+					],
+					"answer": "B",
+					"note": "Gradientfelt er virvelfrie. Det er derfor $\\operatorname{curl}\\vec F\\neq\\vec 0$ viser at $\\vec F$ ikke er konservativt."
+				},
+				{
+					"question": "Hva er $\\operatorname{div}(\\operatorname{curl}\\vec F)$ for et glatt vektorfelt $\\vec F$?",
+					"options": [
+						"$\\nabla^2\\vec F$",
+						"Det avhenger av $\\vec F$",
+						"$0$",
+						"$\\operatorname{curl}\\vec F$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hvilket av uttrykkene gir ikke mening ($f$ skalar, $\\vec F$ vektorfelt)?",
+					"options": [
+						"$\\operatorname{div}(\\nabla f)$",
+						"$\\operatorname{curl}(\\operatorname{div}\\vec F)$",
+						"$\\operatorname{div}(\\operatorname{curl}\\vec F)$",
+						"$\\nabla(\\operatorname{div}\\vec F)$"
+					],
+					"answer": "B",
+					"note": "$\\operatorname{div}\\vec F$ er en skalar, og curl er bare definert for vektorfelt."
+				},
+				{
+					"question": "Hva er $\\operatorname{div}(\\nabla f)$?",
+					"options": [
+						"Laplaceoperatoren $\\nabla^2 f = f_{xx}+f_{yy}+f_{zz}$",
+						"$\\vec 0$",
+						"$\\nabla f\\cdot\\nabla f$",
+						"$\\operatorname{curl}(\\nabla f)$"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Hva kalles et felt med $\\operatorname{div}\\vec F = 0$ overalt?",
+					"options": [
+						"Konstant",
+						"Inkompressibelt (kildefritt)",
+						"Virvelfritt",
+						"Konservativt"
+					],
+					"answer": "B",
+					"note": "Et felt med $\\operatorname{curl}\\vec F = \\vec 0$ kalles virvelfritt (irrotasjonelt)."
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Et konstant vektorfelt har både divergens $0$ og curl $\\vec 0$",
+						"Et felt som peker rett utover fra origo, $\\vec F = (x,y,z)$, har positiv divergens",
+						"$\\vec F = (-y, x, 0)$ (rotasjon om $z$-aksen) har curl $\\vec 0$",
+						"Hvis $\\operatorname{curl}\\vec F\\neq\\vec 0$, kan ikke $\\vec F$ være et gradientfelt"
+					],
+					"answer": [
+						true,
+						true,
+						false,
+						true
+					],
+					"note": "$\\operatorname{curl}(-y,x,0) = (0,0,2)$, som peker langs rotasjonsaksen."
+				}
+			]
+		},
+		{
+			"id": "math123-teori-surf",
+			"name": "Flateintegraler (6.6)",
+			"group": "Vektoranalyse",
+			"description": "Parametriserte flater, flateelement og fluks.",
+			"questions": [
+				{
+					"question": "Flaten $S$ er parametrisert ved $\\vec r(u,v)$. Hvilken vektor er normal på flaten?",
+					"options": [
+						"$\\vec r_u + \\vec r_v$",
+						"$\\vec r_u\\cdot\\vec r_v$",
+						"$\\vec r_u\\times\\vec r_v$",
+						"$\\vec r(u,v)$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva er flateelementet $dS$ for en parametrisert flate?",
+					"options": [
+						"$\\|\\vec r_u\\|+\\|\\vec r_v\\|\\,du\\,dv$",
+						"$du\\,dv$",
+						"$(\\vec r_u\\times\\vec r_v)\\,du\\,dv$",
+						"$\\|\\vec r_u\\times\\vec r_v\\|\\,du\\,dv$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva er $dS$ når flaten er grafen $z = g(x,y)$?",
+					"options": [
+						"$\\sqrt{g_x^2+g_y^2}\\,dA$",
+						"$dA$",
+						"$(1+g_x+g_y)\\,dA$",
+						"$\\sqrt{1+g_x^2+g_y^2}\\,dA$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hva gir $\\iint_S 1\\,dS$?",
+					"options": [
+						"Fluksen gjennom $S$",
+						"Volumet innenfor $S$",
+						"Arealet av flaten $S$",
+						"Omkretsen av $S$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hvordan regner du ut fluksen $\\iint_S\\vec F\\cdot\\vec n\\,dS$ med en parametrisering?",
+					"options": [
+						"$\\iint_D\\vec F\\,du\\,dv$",
+						"$\\iint_D\\vec F(\\vec r(u,v))\\cdot(\\vec r_u\\times\\vec r_v)\\,du\\,dv$, med fortegn etter om normalen har riktig orientering",
+						"$\\iint_D\\vec F\\cdot\\vec r\\,du\\,dv$",
+						"$\\iint_D\\|\\vec F\\|\\,\\|\\vec r_u\\times\\vec r_v\\|\\,du\\,dv$"
+					],
+					"answer": "B",
+					"note": "Lengden $\\|\\vec r_u\\times\\vec r_v\\|$ i $dS$ og nevneren i $\\vec n$ kansellerer hverandre."
+				},
+				{
+					"question": "Hva betyr fluksen av et strømningsfelt gjennom en flate fysisk?",
+					"options": [
+						"Arbeidet som feltet gjør",
+						"Hvor mye feltet roterer",
+						"Arealet av flaten",
+						"Hvor mye som strømmer gjennom flaten per tidsenhet, i retningen til normalen"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "$\\vec F$ er tangent til flaten $S$ overalt. Hva er fluksen gjennom $S$?",
+					"options": [
+						"Arealet av $S$",
+						"Det kan ikke avgjøres",
+						"$0$",
+						"$\\iint_S\\|\\vec F\\|\\,dS$"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hva er standard orientering for en lukket flate (som en kuleflate)?",
+					"options": [
+						"Normalen peker oppover ($+z$)",
+						"Det finnes ingen standard",
+						"Normalen peker utover",
+						"Normalen peker innover"
+					],
+					"answer": "C"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Et skalart flateintegral $\\iint_S f\\,dS$ avhenger ikke av orienteringen",
+						"Fluksen skifter fortegn hvis du snur normalen",
+						"Möbiusbåndet er et eksempel på en flate som ikke kan orienteres",
+						"$\\vec r_u\\times\\vec r_v$ og $\\vec r_v\\times\\vec r_u$ peker i samme retning"
+					],
+					"answer": [
+						true,
+						true,
+						true,
+						false
+					]
+				}
+			]
+		},
+		{
+			"id": "math123-teori-divthm",
+			"name": "Divergensteoremet (6.8)",
+			"group": "Vektoranalyse",
+			"description": "Fluks ut av en lukket flate som trippelintegral.",
+			"questions": [
+				{
+					"question": "Hva sier divergensteoremet?",
+					"options": [
+						"$\\displaystyle\\iint_S\\vec F\\cdot\\vec n\\,dS = \\oint_C\\vec F\\cdot d\\vec r$",
+						"$\\displaystyle\\iint_S\\vec F\\cdot\\vec n\\,dS = \\iiint_E\\operatorname{curl}\\vec F\\,dV$",
+						"$\\displaystyle\\iint_S\\vec F\\cdot\\vec n\\,dS = \\iiint_E\\operatorname{div}\\vec F\\,dV$, der $S$ er den lukkede randen til $E$ med normal utover",
+						"$\\displaystyle\\iint_S\\vec F\\cdot\\vec n\\,dS = 0$ for alle lukkede flater"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Hvilke krav må være oppfylt for divergensteoremet?",
+					"options": [
+						"$S$ må være en kuleflate",
+						"$\\vec F$ må være konservativt",
+						"$S$ kan være en åpen flate",
+						"$S$ må være en lukket flate som er randen til $E$, orientert utover, og $\\vec F$ må ha kontinuerlige partielle deriverte på $E$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Hvordan bruker du divergensteoremet på en åpen flate, for eksempel en halvkule uten bunn?",
+					"options": [
+						"Det er umulig",
+						"Doble svaret for en halvkule",
+						"Bruk teoremet direkte uten endringer",
+						"Lukk den med et lokk, bruk teoremet på den lukkede flaten, og trekk fra fluksen gjennom lokket"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "$\\operatorname{div}\\vec F = 0$ i hele $E$. Hva er fluksen ut av den lukkede flaten $S = \\partial E$?",
+					"options": [
+						"Det kan ikke avgjøres",
+						"$0$",
+						"Arealet av $S$",
+						"Volumet av $E$"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva er fluksen av et konstant vektorfelt ut av en lukket flate?",
+					"options": [
+						"Lik lengden av vektoren",
+						"$0$, fordi divergensen er $0$",
+						"Lik arealet av flaten",
+						"Lik volumet innenfor"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "$\\vec F = \\vec r/\\|\\vec r\\|^3$ har $\\operatorname{div}\\vec F = 0$ utenfor origo, men fluksen ut av enhetskula er $4\\pi$. Hvorfor er dette ingen motsigelse?",
+					"options": [
+						"Kuleflaten er ikke lukket",
+						"Fluksen er egentlig $0$",
+						"$\\vec F$ er ikke definert i origo, som ligger inne i $E$, så kravene i teoremet er ikke oppfylt",
+						"Divergensen er egentlig ikke $0$ utenfor origo"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Når er det typisk lurt å bruke divergensteoremet i stedet for å regne fluksen direkte?",
+					"options": [
+						"Når flaten er åpen og $\\vec F$ er komplisert",
+						"Når flaten er lukket og består av flere deler, og $\\operatorname{div}\\vec F$ er enkel",
+						"Aldri, det gir bare et grovt anslag",
+						"Når man skal regne ut et kurveintegral"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Hva er den todimensjonale analogen til divergensteoremet?",
+					"options": [
+						"Fundamentalteoremet for kurveintegraler",
+						"Spektralteoremet",
+						"Ekstremalverdisetningen",
+						"Normalformen av Greens teorem: fluksen ut av en lukket kurve er dobbeltintegralet av $\\operatorname{div}\\vec F$"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "truefalse",
+					"question": "Sant eller usant?",
+					"statements": [
+						"Divergensteoremet gjør et flateintegral om til et trippelintegral",
+						"Med normalen pekende innover får fluksen motsatt fortegn",
+						"Positiv total fluks ut av $S$ betyr at det er mer kilder enn sluk inne i $E$",
+						"Divergensteoremet gjelder for enhver flate med rand, for eksempel en flat disk"
+					],
+					"answer": [
+						true,
+						true,
+						true,
+						false
+					]
+				}
+			]
+		}
+	]
+}
