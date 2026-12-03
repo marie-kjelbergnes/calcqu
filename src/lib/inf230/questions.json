@@ -1,0 +1,682 @@
+{
+	"categories": [
+		{
+			"id": "inf230-ttl",
+			"name": "RDF and Turtle (.ttl)",
+			"group": "Theory quizzes",
+			"description": "Triples, prefixes and the Turtle syntax for RDF graphs.",
+			"questions": [
+				{
+					"question": "What is the basic unit of data in an RDF graph?",
+					"options": [
+						"A key–value pair",
+						"A triple: subject, predicate, object",
+						"A JSON document",
+						"A row in a table"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "In Turtle, what does this line declare?\n@prefix ex: <http://example.org/> .",
+					"options": [
+						"That the file imports another file",
+						"That ex is a class",
+						"That ex: is short for the IRI http://example.org/, so ex:Ola means <http://example.org/Ola>",
+						"That ex: is a literal"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What does the semicolon do in Turtle?\nex:Ola ex:name \"Ola\" ;\n       ex:age 30 .",
+					"options": [
+						"Repeats the same subject (ex:Ola) for the next predicate–object pair",
+						"Repeats the same subject and predicate",
+						"Ends the statement",
+						"Starts a comment"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What does the comma do in Turtle?\nex:Ola ex:knows ex:Kari , ex:Per .",
+					"options": [
+						"Ends the triple",
+						"Creates a list in one object",
+						"Separates two different subjects",
+						"Repeats the same subject and predicate, so Ola knows both Kari and Per"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What does the keyword a mean in Turtle, as in ex:Ola a ex:Person .?",
+					"options": [
+						"It is the indefinite article and is ignored",
+						"It is short for rdfs:subClassOf",
+						"It means 'any'",
+						"It is short for rdf:type, so ex:Ola is an instance of the class ex:Person"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "multi",
+					"question": "Which of these can be the object of an RDF triple?",
+					"options": [
+						"A blank node, such as _:b1 or [ ... ]",
+						"A whole SQL table",
+						"An IRI, such as ex:Kari",
+						"A literal, such as \"Kari\" or 30"
+					],
+					"answer": [
+						"A",
+						"C",
+						"D"
+					]
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"Every Turtle statement ends with a full stop",
+						"A literal can be the subject of a triple",
+						"A predicate must be an IRI",
+						"\"30\"^^xsd:integer is a typed literal"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						true
+					],
+					"note": "Subjects are IRIs or blank nodes, predicates are always IRIs, objects can also be literals."
+				},
+				{
+					"type": "match",
+					"question": "Match the vocabulary with what it is used for (from the lecture on database languages).",
+					"items": [
+						{
+							"text": "RDFS / OWL"
+						},
+						{
+							"text": "SHACL"
+						},
+						{
+							"text": "SPARQL Update"
+						},
+						{
+							"text": "SPARQL SELECT"
+						}
+					],
+					"choices": [
+						{
+							"text": "Defining classes, properties and ontologies (the intension)"
+						},
+						{
+							"text": "Shape constraints that the data must satisfy"
+						},
+						{
+							"text": "Changing the data in a graph database"
+						},
+						{
+							"text": "Querying the data and getting a table back"
+						}
+					],
+					"answer": [
+						0,
+						1,
+						2,
+						3
+					],
+					"note": "In the lecture, RDFS/OWL/SHACL were the data definition languages for graph databases, SPARQL Update the manipulation language and SPARQL SELECT/CONSTRUCT the query language."
+				}
+			]
+		},
+		{
+			"id": "inf230-sparql",
+			"name": "SPARQL",
+			"group": "Theory quizzes",
+			"description": "Querying and updating RDF graphs.",
+			"questions": [
+				{
+					"question": "What does a SPARQL SELECT query return?",
+					"options": [
+						"A Turtle file with prefixes",
+						"A table of variable bindings",
+						"A new RDF graph",
+						"Nothing; it only changes the data"
+					],
+					"answer": "B",
+					"note": "CONSTRUCT returns a graph, SELECT returns a table."
+				},
+				{
+					"question": "What does a SPARQL CONSTRUCT query return?",
+					"options": [
+						"The number of matching triples",
+						"A table of results",
+						"true or false",
+						"A new RDF graph built from a template"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What does this query return?\nSELECT ?name WHERE {\n  ?p a ex:Person .\n  ?p ex:name ?name .\n}",
+					"options": [
+						"The names of everything that is of type ex:Person",
+						"All persons, with all their properties",
+						"The number of persons",
+						"Every name in the graph, also for things that are not persons"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the WHERE part of a SPARQL query?",
+					"options": [
+						"The list of variables to return",
+						"A filter that is only applied after the query",
+						"A graph pattern: triples with variables that are matched against the data",
+						"An SQL condition on columns"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which keyword keeps a solution even if part of the pattern has no match (like a left join)?",
+					"options": [
+						"UNION",
+						"FILTER",
+						"OPTIONAL",
+						"DISTINCT"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "How do you keep only people older than 30?",
+					"options": [
+						"FILTER (?age > 30) inside the WHERE block",
+						"HAVING ?age > 30 instead of WHERE",
+						"WHERE ?age > 30 after the closing brace",
+						"SELECT ?age > 30"
+					],
+					"answer": "A"
+				},
+				{
+					"type": "multi",
+					"question": "Which of these are SPARQL Update operations (data manipulation)?",
+					"options": [
+						"CONSTRUCT",
+						"DELETE … INSERT … WHERE",
+						"DELETE DATA",
+						"INSERT DATA"
+					],
+					"answer": [
+						"B",
+						"C",
+						"D"
+					],
+					"note": "CONSTRUCT only reads the data and returns a graph; it is part of the query language."
+				},
+				{
+					"type": "match",
+					"question": "Match the SPARQL keyword with its SQL counterpart.",
+					"items": [
+						{
+							"text": "SELECT ?x ?y"
+						},
+						{
+							"text": "FILTER"
+						},
+						{
+							"text": "OPTIONAL"
+						},
+						{
+							"text": "ORDER BY / LIMIT"
+						}
+					],
+					"choices": [
+						{
+							"text": "order by / limit"
+						},
+						{
+							"text": "where (a condition)"
+						},
+						{
+							"text": "select x, y"
+						},
+						{
+							"text": "left outer join"
+						}
+					],
+					"answer": [
+						2,
+						1,
+						3,
+						0
+					]
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"SPARQL variables start with ?",
+						"A SPARQL query must name the tables it reads from",
+						"SELECT DISTINCT removes duplicate rows from the result",
+						"COUNT, SUM and AVG can be used together with GROUP BY"
+					],
+					"answer": [
+						true,
+						false,
+						true,
+						true
+					]
+				}
+			]
+		},
+		{
+			"id": "inf230-sql",
+			"name": "SQL",
+			"group": "Theory quizzes",
+			"description": "Data definition, query and manipulation language, null values and joins.",
+			"questions": [
+				{
+					"type": "match",
+					"question": "Which part of SQL does each statement belong to?",
+					"items": [
+						{
+							"text": "create table …"
+						},
+						{
+							"text": "insert into … values …"
+						},
+						{
+							"text": "select … from … where …"
+						}
+					],
+					"choices": [
+						{
+							"text": "Data manipulation language (changes the extension)"
+						},
+						{
+							"text": "Data query language (reads without changing)"
+						},
+						{
+							"text": "Data definition language (changes the intension)"
+						}
+					],
+					"answer": [
+						2,
+						0,
+						1
+					],
+					"note": "In the course we distinguish the manipulation language from the query language, although many sources don't."
+				},
+				{
+					"question": "Tables (from the lectures):\nemne(emnekode, emnetittel, blokk, studiepoeng)\ntilsett(tilsett_id, etternamn, førenamn, epost, stillingsnemning, institutt)\nemneansvar(emnekode, studieår, tilsett_id)\n\nWhat does select distinct emnekode from emneansvar; return?",
+					"options": [
+						"Every row of emneansvar",
+						"The number of different course codes",
+						"Only the course codes that occur exactly once",
+						"Every course code that has a responsible person, each only once"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What is the difference between delete from emne; and drop table emne;?",
+					"options": [
+						"They do the same",
+						"drop removes only the rows",
+						"delete also removes the foreign keys that point to emne",
+						"delete removes all rows but keeps the table (the intension); drop removes the table itself"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What happens if you leave out the where clause in an update statement?",
+					"options": [
+						"All rows in the table are updated",
+						"Only the first row is updated",
+						"It is a syntax error",
+						"Nothing is updated"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is numeric(4,1)?",
+					"options": [
+						"A floating-point number with 4 significant digits",
+						"4 digits before and 1 after the decimal point",
+						"An integer between 1 and 4",
+						"A fixed-point number with 4 digits in total, 1 of them after the decimal point (e.g. 123.4)"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "A table has the foreign key\nforeign key(tilsett_id) references tilsett(tilsett_id) on delete set null\nWhat happens to emneansvar when an employee is deleted from tilsett?",
+					"options": [
+						"Nothing; the foreign key is ignored",
+						"The delete is refused",
+						"Their rows in emneansvar are deleted too",
+						"Their rows in emneansvar stay, but tilsett_id is set to null"
+					],
+					"answer": "D",
+					"note": "on delete restrict would refuse the delete, on delete cascade would remove the rows."
+				},
+				{
+					"question": "What is the result of 1 < null in SQL?",
+					"options": [
+						"true",
+						"unknown",
+						"null is treated as 0, so true",
+						"false"
+					],
+					"answer": "B",
+					"note": "Any comparison with null gives the third truth value unknown. Use is null / is not null to test for null."
+				},
+				{
+					"question": "What does coalesce(UnitsOnOrder, 0) do?",
+					"options": [
+						"Returns UnitsOnOrder, or 0 if it is null",
+						"Sets UnitsOnOrder to 0 in the table",
+						"Returns 0 if UnitsOnOrder is 0",
+						"Counts how many values are 0"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Student has 8 students; 5 of them have a row in StudentCourse. How many students appear in\nselect … from Student left join StudentCourse on …?",
+					"options": [
+						"8 × the number of rows in StudentCourse",
+						"All 8; the 3 without courses get null in the course columns",
+						"Only the 5 with courses",
+						"Only the 3 without courses"
+					],
+					"answer": "B"
+				},
+				{
+					"type": "multi",
+					"question": "Which of these are true about a natural join?",
+					"options": [
+						"It joins on all columns that have the same name in both tables",
+						"It keeps unmatched rows from the left table",
+						"Rows without a match are dropped (it is an inner join)",
+						"The shared column appears only once in the result"
+					],
+					"answer": [
+						"A",
+						"C",
+						"D"
+					]
+				},
+				{
+					"question": "What does like 'INF___' match? (three underscores)",
+					"options": [
+						"INF followed by any number of characters",
+						"INF followed by at most three characters",
+						"Any string that is INF followed by exactly three characters",
+						"Only the string INF___"
+					],
+					"answer": "C"
+				}
+			]
+		},
+		{
+			"id": "inf230-ra",
+			"name": "Relational algebra",
+			"group": "Theory quizzes",
+			"description": "Selection, projection, joins and set operations; equivalences used in query optimization.",
+			"questions": [
+				{
+					"type": "match",
+					"question": "Match the operator with what it does.",
+					"items": [
+						{
+							"text": "$\\sigma$ (selection)"
+						},
+						{
+							"text": "$\\Pi$ (projection)"
+						},
+						{
+							"text": "$\\times$ (Cartesian product)"
+						},
+						{
+							"text": "$\\bowtie_\\theta$ (join)"
+						},
+						{
+							"text": "$-$ (set difference)"
+						}
+					],
+					"choices": [
+						{
+							"text": "Combines every row of one relation with every row of the other"
+						},
+						{
+							"text": "Product followed by a selection on $\\theta$"
+						},
+						{
+							"text": "Rows that are in the first relation but not in the second"
+						},
+						{
+							"text": "Keeps the rows that satisfy a predicate"
+						},
+						{
+							"text": "Keeps only some of the columns"
+						}
+					],
+					"answer": [
+						3,
+						4,
+						0,
+						1,
+						2
+					]
+				},
+				{
+					"question": "Which SQL query corresponds to $\\Pi_{name}(\\sigma_{dept\\_name = \\text{'Physics'}}(instructor))$?",
+					"options": [
+						"select name, dept_name from instructor;",
+						"select dept_name from instructor where name = 'Physics';",
+						"select distinct name from instructor where dept_name = 'Physics';",
+						"select * from instructor where name = 'Physics';"
+					],
+					"answer": "C",
+					"note": "Relations are sets, so projection removes duplicates, like select distinct."
+				},
+				{
+					"question": "How is the join $r \\bowtie_\\theta s$ defined?",
+					"options": [
+						"$r - \\sigma_\\theta(s)$",
+						"$\\Pi_\\theta(r \\times s)$",
+						"$\\sigma_\\theta(r) \\cup \\sigma_\\theta(s)$",
+						"$\\sigma_\\theta(r \\times s)$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Why does projection $\\Pi$ remove duplicate rows?",
+					"options": [
+						"It doesn't; only SQL removes duplicates",
+						"To make the query faster",
+						"A relation is a set of tuples, and a set can't contain the same element twice",
+						"Because projection also sorts the rows"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "How do you find the courses taught in Fall 2017 but not in Spring 2018?",
+					"options": [
+						"The same two projections combined with $\\cap$",
+						"$\\sigma_{\\text{Fall 2017}}(section) \\times \\sigma_{\\text{Spring 2018}}(section)$",
+						"The same two projections combined with $\\cup$",
+						"$\\Pi_{course\\_id}(\\sigma_{\\text{Fall 2017}}(section)) - \\Pi_{course\\_id}(\\sigma_{\\text{Spring 2018}}(section))$"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "If $r$ has 3 rows and $s$ has 4 rows, how many rows does $r \\times s$ have?",
+					"options": [
+						"12",
+						"7",
+						"3",
+						"4"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is predicate pushdown?",
+					"options": [
+						"Moving all projections to the end of the query",
+						"Replacing a join with a Cartesian product",
+						"Applying a selection before the join, e.g. $student \\bowtie \\sigma_{grade='A'}(enrolled)$ instead of $\\sigma_{grade='A'}(student \\bowtie enrolled)$",
+						"Sending the query to a different server"
+					],
+					"answer": "C",
+					"note": "Both expressions give the same result, but the pushed-down version joins far fewer rows."
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"SQL, relational algebra and relational calculus are declarative: they say what the result is, not how to compute it",
+						"Union of two relations requires that they have compatible attributes",
+						"$\\sigma_{a \\wedge b}(r) = \\sigma_a(\\sigma_b(r))$",
+						"Codd introduced the relational model in 1970",
+						"Projection can make the number of rows larger"
+					],
+					"answer": [
+						true,
+						true,
+						true,
+						true,
+						false
+					]
+				}
+			]
+		},
+		{
+			"id": "inf230-rc",
+			"name": "Relational calculus",
+			"group": "Theory quizzes",
+			"description": "Domain and tuple relational calculus, and how they relate to SQL.",
+			"questions": [
+				{
+					"question": "What is the main difference between domain and tuple relational calculus?",
+					"options": [
+						"Only tuple calculus can use quantifiers",
+						"In domain calculus the variables range over attribute values; in tuple calculus they range over whole tuples",
+						"Domain calculus is procedural, tuple calculus is declarative",
+						"Domain calculus is used for graph databases"
+					],
+					"answer": "B"
+				},
+				{
+					"type": "match",
+					"question": "Which query language is each calculus closest to (according to the lecture)?",
+					"items": [
+						{
+							"text": "Domain relational calculus"
+						},
+						{
+							"text": "Tuple relational calculus"
+						}
+					],
+					"choices": [
+						{
+							"text": "QBE (query by example)"
+						},
+						{
+							"text": "SQL select and QUEL"
+						}
+					],
+					"answer": [
+						0,
+						1
+					]
+				},
+				{
+					"question": "Tables (from the lectures):\nemne(emnekode, emnetittel, blokk, studiepoeng)\ntilsett(tilsett_id, etternamn, førenamn, epost, stillingsnemning, institutt)\nemneansvar(emnekode, studieår, tilsett_id)\n\nWhich SQL query does the domain calculus expression\n{qrst | emne(qrst) and q = 'INF221'}\ncorrespond to?",
+					"options": [
+						"select * from emneansvar where emnekode = 'INF221';",
+						"select * from emne where emnekode = 'INF221';",
+						"delete from emne where emnekode = 'INF221';",
+						"select emnekode from emne;"
+					],
+					"answer": "B",
+					"note": "q, r, s, t are the four columns of emne, and all four are returned."
+				},
+				{
+					"question": "What does this tuple calculus expression return?\n{t.FNAME, t.LNAME | EMPLOYEE(t) and t.SALARY > 50000}",
+					"options": [
+						"The number of employees earning above 50000",
+						"Employees with the name 50000",
+						"All columns of employees with a salary above 50000",
+						"First and last names of employees with a salary above 50000"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "match",
+					"question": "In a tuple calculus query, which SQL clause corresponds to each part?",
+					"items": [
+						{
+							"text": "The range relation, EMPLOYEE(t)"
+						},
+						{
+							"text": "The condition, t.SALARY > 50000"
+						},
+						{
+							"text": "The requested attributes, t.FNAME, t.LNAME"
+						}
+					],
+					"choices": [
+						{
+							"text": "select"
+						},
+						{
+							"text": "from"
+						},
+						{
+							"text": "where"
+						}
+					],
+					"answer": [
+						1,
+						2,
+						0
+					]
+				},
+				{
+					"question": "Tables (from the lectures):\nemne(emnekode, emnetittel, blokk, studiepoeng)\ntilsett(tilsett_id, etternamn, førenamn, epost, stillingsnemning, institutt)\nemneansvar(emnekode, studieår, tilsett_id)\n\nIn\n{tu | (∃q)(∃s)((∃r) emneansvar(qrs) and (∃v)(∃w)(∃x) tilsett(stuvwx) and q = 'INF221')}\nwhy is the same variable s used in both emneansvar and tilsett?",
+					"options": [
+						"It is a typo; it should be two different variables",
+						"It forces the tilsett_id to be equal in both tables, i.e. it is the join condition",
+						"s is the course code",
+						"It makes the result sorted by s"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Why are the variables q, r, s, v, w, x bound by ∃ in the expression above?",
+					"options": [
+						"Because they may be null",
+						"∃ means the values must be unique",
+						"They are only needed inside the condition; only t and u (first and last name) are returned",
+						"Because they are primary keys"
+					],
+					"answer": "C"
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"Relational calculus describes the result, not the steps to compute it",
+						"In tuple calculus, quantifiers are applied to tuple variables",
+						"The universal quantifier ∀ can be rewritten using ∃ and not",
+						"Relational calculus can only be used with MariaDB"
+					],
+					"answer": [
+						true,
+						true,
+						true,
+						false
+					]
+				}
+			]
+		}
+	]
+}
