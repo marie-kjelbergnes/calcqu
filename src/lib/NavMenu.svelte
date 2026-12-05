@@ -7,6 +7,7 @@
         { href: "./inf250", path: "inf250", name: "INF250" },
         { href: "./dat200", path: "/dat200", name: "DAT200" },
         { href: "./inf230", path: "/inf230", name: "INF230" },
+        { href: "./inf230-query", path: "/inf230-query", name: "INF230 query lab" },
         { href: "./licenses", path: "/licenses", name: "Licenses & Acknowledgments" },
         { href: "./privacy", path: "/privacy", name: "Privacy Policy" }
     ];
