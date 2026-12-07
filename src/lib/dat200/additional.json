@@ -2514,6 +2514,710 @@
 					"answer": "C"
 				}
 			]
+		},
+		{
+			"id": "dat200-extra-dbscan",
+			"name": "DBSCAN",
+			"group": "More questions: clustering",
+			"description": "5 from the clustering questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "What does DBSCAN stand for?",
+					"options": [
+						"Distance-Based Spatial Clustering of Applications with Noise",
+						"Density-Based Spatial Clustering of Applications with Noise",
+						"Distribution-Based Spatial Clustering of Applications with Noise",
+						"Density-Based Statistical Clustering of Applications with Noise"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "In DBSCAN, a core point is defined as a point that has:",
+					"options": [
+						"No neighbors within ε distance",
+						"At least MinPts neighbors within ε distance",
+						"Exactly MinPts neighbors within ε distance",
+						"More than double the MinPts neighbors within ε distance"
+					],
+					"answer": "B",
+					"note": "In scikit-learn, min_samples counts the point itself."
+				},
+				{
+					"question": "In DBSCAN, what happens to border points?",
+					"options": [
+						"They form new clusters",
+						"They are treated as noise",
+						"They are assigned to the cluster of a nearby core point",
+						"They are discarded from the dataset"
+					],
+					"answer": "C",
+					"note": "A border point has fewer than MinPts neighbours itself, but lies within ε of a core point."
+				},
+				{
+					"question": "Which of the following is true about DBSCAN compared to K-Means?",
+					"options": [
+						"DBSCAN requires knowing the number of clusters in advance",
+						"DBSCAN can identify noise points",
+						"DBSCAN only works with spherical clusters",
+						"DBSCAN is a supervised learning method"
+					],
+					"answer": "B",
+					"note": "K-means assigns every point to a cluster. DBSCAN labels points that are neither core nor border points as noise (label −1 in scikit-learn)."
+				},
+				{
+					"question": "A main challenge for DBSCAN in high-dimensional spaces is:",
+					"options": [
+						"It requires hierarchical linkage",
+						"Points are too densely packed",
+						"Distance measures become less meaningful (\"curse of dimensionality\")",
+						"It cannot find any clusters"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is a noise point in DBSCAN?",
+					"options": [
+						"A point with exactly MinPts neighbours",
+						"The point farthest from the cluster centroid",
+						"A point that is neither a core point nor within ε of any core point",
+						"Any point that lies on the border of a cluster"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which two hyperparameters must be chosen for DBSCAN?",
+					"options": [
+						"The number of clusters k and the number of iterations",
+						"The linkage criterion and the distance threshold",
+						"The fuzzifier m and the number of clusters",
+						"The radius ε (eps) and the minimum number of points MinPts (min_samples)"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Why can DBSCAN find clusters with arbitrary shapes, such as two half moons?",
+					"options": [
+						"It transforms the data with a kernel first",
+						"Clusters grow by connecting dense neighbourhoods, so they follow the shape of the dense regions instead of being spheres around a centroid",
+						"It tries every possible shape and picks the best one",
+						"It fits a Gaussian to each cluster"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is a typical weakness of DBSCAN?",
+					"options": [
+						"It struggles when the clusters have very different densities, since a single ε and MinPts must fit all of them",
+						"It always needs the number of clusters in advance",
+						"It can only find spherical clusters",
+						"It cannot label any points as noise"
+					],
+					"answer": "A"
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"Every core point belongs to a cluster.",
+						"Increasing ε while keeping MinPts fixed tends to give fewer, larger clusters and less noise.",
+						"DBSCAN uses cluster centroids, like K-means.",
+						"Feature scaling does not matter for DBSCAN."
+					],
+					"answer": [
+						true,
+						true,
+						false,
+						false
+					],
+					"note": "ε is a distance, so features with large ranges dominate unless the data is standardized."
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-clustering",
+			"name": "Clustering in general",
+			"group": "More questions: clustering",
+			"description": "5 from the clustering questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the main goal of clustering?",
+					"options": [
+						"To identify outliers in the data",
+						"To classify data into groups based on differences",
+						"To group data based on similarities",
+						"To predict future data values"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the purpose of dimensionality reduction before clustering?",
+					"options": [
+						"To slow down the clustering algorithm",
+						"To eliminate irrelevant features or noise",
+						"None of the provided answers",
+						"To increase the noise in the data"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What is the main difference between classification and clustering?",
+					"options": [
+						"Classification and clustering are the same thing.",
+						"Classification is based on similarities between data points, while clustering is based on differences between data points.",
+						"Classification is a type of unsupervised learning, while clustering is a type of supervised learning.",
+						"Classification is used to predict a target variable based on input variables, while clustering is used to group similar data points."
+					],
+					"answer": "D"
+				},
+				{
+					"question": "Which of the following statements is true about classification and clustering?",
+					"options": [
+						"Both classification and clustering are types of supervised learning.",
+						"Both classification and clustering are types of unsupervised learning.",
+						"Clustering is a type of supervised learning, while classification is a type of unsupervised learning.",
+						"Classification is a type of supervised learning, while clustering is a type of unsupervised learning."
+					],
+					"answer": "D"
+				},
+				{
+					"question": "In clustering, what is the primary objective of minimizing the objective function?",
+					"options": [
+						"None of the provided answers",
+						"To minimize the number of clusters",
+						"To maximize the similarity between clusters",
+						"To minimize the distance between points within a cluster"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What makes clustering an unsupervised learning method?",
+					"options": [
+						"It uses no training data at all",
+						"The training data has no class labels; the algorithm finds the structure on its own",
+						"It can only be used on images",
+						"It needs a human to label each cluster during training"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Which pair describes what a good clustering should achieve?",
+					"options": [
+						"Low similarity within clusters and high similarity between clusters",
+						"Clusters of exactly equal size",
+						"High similarity within clusters and low similarity between clusters",
+						"As many clusters as there are samples"
+					],
+					"answer": "C"
+				},
+				{
+					"type": "match",
+					"question": "Match each algorithm with its type of clustering.",
+					"items": [
+						{
+							"text": "K-means"
+						},
+						{
+							"text": "Fuzzy C-means"
+						},
+						{
+							"text": "Agglomerative clustering"
+						},
+						{
+							"text": "DBSCAN"
+						}
+					],
+					"choices": [
+						{
+							"text": "Prototype-based, hard assignments"
+						},
+						{
+							"text": "Prototype-based, soft assignments"
+						},
+						{
+							"text": "Hierarchical"
+						},
+						{
+							"text": "Density-based"
+						}
+					],
+					"answer": [
+						0,
+						1,
+						2,
+						3
+					]
+				},
+				{
+					"question": "Why should features usually be standardized before clustering with K-means or DBSCAN?",
+					"options": [
+						"Standardizing removes the outliers",
+						"Both rely on distances, so features with large ranges would otherwise dominate",
+						"It decides the number of clusters automatically",
+						"Clustering only works on values between 0 and 1"
+					],
+					"answer": "B"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-cluster-eval",
+			"name": "Evaluating clustering",
+			"group": "More questions: clustering",
+			"description": "4 from the clustering questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the Silhouette coefficient used for?",
+					"options": [
+						"Measuring the distance between clusters",
+						"Measuring the separation between clusters",
+						"Measuring the overall quality of classification",
+						"None of the provided answers"
+					],
+					"answer": "B",
+					"note": "More precisely, it compares how close a point is to its own cluster (cohesion, a) with how close it is to the nearest other cluster (separation, b): s = (b − a) / max(a, b)."
+				},
+				{
+					"question": "A Silhouette coefficient close to 1 indicates:",
+					"options": [
+						"Well-separated clusters",
+						"Poorly separated clusters",
+						"Overlapping clusters",
+						"None of the provided answers"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "In elbow analysis, what is plotted on the x-axis?",
+					"options": [
+						"Number of iterations",
+						"Number of clusters",
+						"Sum of squared distances from data points to their assigned cluster centers",
+						"None of the provided answers"
+					],
+					"answer": "B",
+					"note": "The y-axis shows the SSE (distortion / inertia) for each number of clusters k."
+				},
+				{
+					"question": "What does the elbow point in elbow analysis represent?",
+					"options": [
+						"The point of maximum cluster separation",
+						"The optimal number of clusters",
+						"The minimum possible sum of squared distances",
+						"None of the provided answers"
+					],
+					"answer": "B",
+					"note": "After the elbow, adding more clusters reduces the SSE only a little."
+				},
+				{
+					"question": "What is the range of the Silhouette coefficient?",
+					"options": [
+						"From −∞ to ∞",
+						"From 0 to infinity",
+						"From 0 to 1",
+						"From −1 to 1"
+					],
+					"answer": "D"
+				},
+				{
+					"question": "What does a negative silhouette value for a sample suggest?",
+					"options": [
+						"The data has too few features",
+						"The sample is probably assigned to the wrong cluster, since it is closer to another cluster than to its own",
+						"The sample is a perfect fit for its cluster",
+						"The sample is a centroid"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "Why can't you choose k by simply picking the k with the lowest SSE?",
+					"options": [
+						"The SSE is the same for every k",
+						"The SSE can only be computed for k = 2",
+						"The SSE always increases with k",
+						"The SSE always decreases as k grows, reaching 0 when every point is its own cluster"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"Silhouette analysis can be used to compare clusterings with different numbers of clusters.",
+						"The elbow method needs the true class labels.",
+						"In a silhouette plot, clusters with very different widths and many low values suggest a poor clustering."
+					],
+					"answer": [
+						true,
+						false,
+						true
+					]
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-fcm",
+			"name": "Fuzzy C-means clustering",
+			"group": "More questions: clustering",
+			"description": "5 from the clustering questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the goal of Fuzzy C-Means clustering?",
+					"options": [
+						"To minimize the sum of squared distances between data points and their assigned clusters",
+						"To maximize the number of clusters in the dataset",
+						"To minimize the number of data points assigned to each cluster",
+						"None of the provided answers"
+					],
+					"answer": "A",
+					"note": "Each squared distance is weighted by the membership degree raised to the fuzzifier m."
+				},
+				{
+					"question": "What is the advantage of Fuzzy C-Means clustering over K-Means clustering?",
+					"options": [
+						"Fuzzy C-Means clustering is faster than K-Means clustering",
+						"Fuzzy C-Means clustering can handle noisy data better than K-Means clustering",
+						"Fuzzy C-Means clustering always produces better clustering results than K-Means clustering",
+						"None of the provided answers"
+					],
+					"answer": "B",
+					"note": "The point is the soft assignment: a point between clusters gets partial membership in each instead of being forced into one."
+				},
+				{
+					"question": "How does the fuzzifier parameter in Fuzzy C-Means clustering affect the degree of membership for each data point?",
+					"options": [
+						"Higher fuzzifier values lead to more binary membership values",
+						"Higher fuzzifier values lead to more diffuse membership values",
+						"The fuzzifier parameter does not affect the degree of membership",
+						"None of the provided answers"
+					],
+					"answer": "B",
+					"note": "With m → 1 the memberships approach 0/1, which is K-means. Larger m makes them fuzzier."
+				},
+				{
+					"question": "Which of the following is a disadvantage of using Fuzzy C-Means (FCM) clustering (and most distance-based clustering algorithms such as K-Means) in high-dimensional data?",
+					"options": [
+						"FCM is more computationally efficient than K-Means",
+						"FCM produces crisp, non-fuzzy clusters in high-dimensional spaces",
+						"FCM may struggle to find meaningful clusters in high-dimensional spaces",
+						"None of the provided answers"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which of the following is a disadvantage of Fuzzy C-Means clustering compared to K-Means clustering?",
+					"options": [
+						"FCM is more sensitive to the initial choice of centroids",
+						"FCM can handle datasets with arbitrary cluster shapes",
+						"FCM always converges to the global optimum",
+						"None of the provided answers"
+					],
+					"answer": "A",
+					"note": "The other three options describe advantages that FCM does not have. A practical drawback that is often mentioned is also that each iteration is more expensive than in K-means."
+				},
+				{
+					"question": "In Fuzzy C-means, what do the membership values of one sample add up to?",
+					"options": [
+						"The number of clusters",
+						"Any value between 0 and the number of samples",
+						"1, summed over all clusters",
+						"0"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What kind of cluster assignment does Fuzzy C-means produce?",
+					"options": [
+						"A tree of nested clusters",
+						"Hard assignments: each sample belongs to exactly one cluster",
+						"Soft assignments: a degree of membership for each cluster",
+						"Core, border and noise labels"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the typical default value of the fuzzifier m?",
+					"options": [
+						"0",
+						"10",
+						"2",
+						"1"
+					],
+					"answer": "C",
+					"note": "m = 1 would give hard K-means assignments."
+				},
+				{
+					"question": "How is a cluster centroid computed in Fuzzy C-means?",
+					"options": [
+						"As the median of the samples in the cluster",
+						"As a randomly chosen sample",
+						"As the mean of only the samples assigned to the cluster",
+						"As the mean of all samples, weighted by their membership in that cluster (raised to the power m)"
+					],
+					"answer": "D"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-hierarchical",
+			"name": "Hierarchical clustering",
+			"group": "More questions: clustering",
+			"description": "5 from the clustering questions, then 4 new in the same style.",
+			"questions": [
+				{
+					"question": "What is hierarchical clustering?",
+					"options": [
+						"A clustering algorithm that requires the number of clusters to be specified in advance.",
+						"A clustering algorithm that forms nested clusters by either merging or splitting existing clusters.",
+						"None of the provided answers"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "What are the two main types of hierarchical clustering?",
+					"options": [
+						"Agglomerative and divisive",
+						"K-means and Fuzzy C-Means",
+						"Fuzzy C-Means and DBSCAN",
+						"None of the provided answers"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the linkage criterion in agglomerative clustering?",
+					"options": [
+						"A measure of the similarity between two clusters that determines which clusters to merge.",
+						"The number of clusters to be formed.",
+						"The distance metric used to calculate the dissimilarity between samples.",
+						"The stopping criterion that determines when the clustering process should stop."
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is dendrogram in hierarchical clustering?",
+					"options": [
+						"A visualization tool that shows the hierarchy of nested clusters.",
+						"A measure of the similarity between two clusters.",
+						"A distance metric used to calculate the dissimilarity between samples.",
+						"A stopping criterion that determines when the clustering process should stop."
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What is the main advantage of hierarchical clustering?",
+					"options": [
+						"It is computationally efficient for large datasets.",
+						"It does not require the number of clusters to be specified in advance.",
+						"It always finds the global optimum.",
+						"None of the provided answers"
+					],
+					"answer": "B",
+					"note": "You can cut the dendrogram at any height afterwards to get the number of clusters you want."
+				},
+				{
+					"question": "How does agglomerative clustering start?",
+					"options": [
+						"Core points are found first",
+						"All samples are in one cluster that is split repeatedly",
+						"k random centroids are chosen",
+						"Every sample is its own cluster, and the two closest clusters are merged repeatedly"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "match",
+					"question": "Match each linkage with how it measures the distance between two clusters.",
+					"items": [
+						{
+							"text": "Single linkage"
+						},
+						{
+							"text": "Complete linkage"
+						},
+						{
+							"text": "Average linkage"
+						},
+						{
+							"text": "Ward's linkage"
+						}
+					],
+					"choices": [
+						{
+							"text": "The distance between the two most similar (closest) members"
+						},
+						{
+							"text": "The distance between the two most dissimilar (farthest) members"
+						},
+						{
+							"text": "The average distance between all pairs of members"
+						},
+						{
+							"text": "The increase in within-cluster SSE caused by merging"
+						}
+					],
+					"answer": [
+						0,
+						1,
+						2,
+						3
+					]
+				},
+				{
+					"question": "In a dendrogram, what does the height at which two branches join show?",
+					"options": [
+						"The silhouette coefficient",
+						"The order in which the samples were read",
+						"The distance (dissimilarity) between the two clusters when they were merged",
+						"The number of samples in the clusters"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which linkage tends to produce long, chain-like clusters?",
+					"options": [
+						"Average linkage",
+						"Ward's linkage",
+						"Single linkage",
+						"Complete linkage"
+					],
+					"answer": "C"
+				}
+			]
+		},
+		{
+			"id": "dat200-extra-kmeans",
+			"name": "K-Means clustering",
+			"group": "More questions: clustering",
+			"description": "7 from the clustering questions, then 5 new in the same style.",
+			"questions": [
+				{
+					"question": "What is the objective of K-Means clustering?",
+					"options": [
+						"To maximize the between-cluster distances",
+						"To minimize the within-cluster distances",
+						"To maximize the within-cluster distances",
+						"To minimize the between-cluster distances"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "How is the initial centroid position chosen in K-Means clustering?",
+					"options": [
+						"Randomly",
+						"Based on the first few data points",
+						"Based on the last few data points",
+						"Based on the mean of the data"
+					],
+					"answer": "A",
+					"note": "Classic K-means picks k random samples. scikit-learn's default, k-means++, is still random but spreads the initial centroids out."
+				},
+				{
+					"question": "How many iterations does K-Means typically go through before stopping?",
+					"options": [
+						"One",
+						"Five",
+						"Ten",
+						"Until convergence"
+					],
+					"answer": "D",
+					"note": "It stops when the assignments no longer change, the centroids move less than a tolerance, or max_iter is reached."
+				},
+				{
+					"question": "What is the drawback of K-Means clustering?",
+					"options": [
+						"It is sensitive to initial conditions",
+						"It is not sensitive to initial conditions",
+						"It does not work well with large datasets",
+						"None of the provided answers"
+					],
+					"answer": "A",
+					"note": "That is why it is run several times with different initial centroids (n_init) and the result with the lowest SSE is kept."
+				},
+				{
+					"question": "What is the most commonly used distance metric in K-Means clustering?",
+					"options": [
+						"Manhattan distance",
+						"Euclidean distance",
+						"Cosine similarity",
+						"Hamming distance"
+					],
+					"answer": "B"
+				},
+				{
+					"question": "How can you evaluate the quality of K-Means clustering results?",
+					"options": [
+						"By calculating the sum of squared errors (SSE)",
+						"By calculating the correlation coefficient",
+						"By calculating the mean absolute error (MAE)"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "What does the following equation refer to?\n$$\\sum_{i=1}^{n}\\sum_{j=1}^{k} w^{(i,j)}\\left\\|x^{(i)}-\\mu^{(j)}\\right\\|^2$$",
+					"options": [
+						"The distance between two individual data points",
+						"The total within-cluster error (cluster inertia) minimized in clustering",
+						"The probability of a point belonging to a cluster",
+						"The distance between cluster centroids"
+					],
+					"answer": "B",
+					"note": "$w^{(i,j)}$ is 1 if sample $i$ belongs to cluster $j$ and 0 otherwise, and $\\mu^{(j)}$ is the centroid of cluster $j$."
+				},
+				{
+					"question": "Which two steps does K-means repeat until convergence?",
+					"options": [
+						"Merge the two closest clusters, then update the dendrogram",
+						"Find core points, then expand clusters from them",
+						"Assign each sample to the nearest centroid, then move each centroid to the mean of its assigned samples",
+						"Update the membership degrees, then increase k"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "Which cluster shapes does K-means find best?",
+					"options": [
+						"Compact, roughly spherical clusters of similar size",
+						"Long, chain-like clusters",
+						"Clusters of very different densities",
+						"Nested, ring-shaped clusters"
+					],
+					"answer": "A"
+				},
+				{
+					"question": "Does K-means always find the global minimum of the SSE?",
+					"options": [
+						"Yes, but only with Manhattan distance",
+						"No, it doesn't minimize the SSE at all",
+						"No, it can get stuck in a local minimum depending on the initial centroids",
+						"Yes, it always finds the global minimum"
+					],
+					"answer": "C"
+				},
+				{
+					"question": "What is the main idea of k-means++ initialization?",
+					"options": [
+						"Place all centroids at the mean of the data",
+						"Run hierarchical clustering first",
+						"Use the first k samples as centroids",
+						"Pick the initial centroids far apart from each other, each new one with a probability that grows with its distance to the centroids already chosen"
+					],
+					"answer": "D"
+				},
+				{
+					"type": "truefalse",
+					"question": "True or false?",
+					"statements": [
+						"K-means needs the number of clusters k in advance.",
+						"In K-means a centroid is always one of the training samples.",
+						"K-means assigns every sample to a cluster, including outliers."
+					],
+					"answer": [
+						true,
+						false,
+						true
+					],
+					"note": "The centroid is the mean of the samples in the cluster, which is usually not a sample itself."
+				}
+			]
 		}
 	]
 }
