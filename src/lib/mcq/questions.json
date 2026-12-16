@@ -1,6 +1,171 @@
 {
 	"categories": [
 		{
+			"id": "basics",
+			"name": "Basics of image processing and analysis",
+			"group": "Lecture quizzes",
+			"questions": [
+				{
+					"question": "The displayed portrait contains only black and white regions. What is the minimum bit depth needed to represent each pixel?",
+					"options": ["1 bit", "2 bits", "4 bits", "8 bits"],
+					"answer": "A",
+					"image": "/mcq/basics-portrait.jpg",
+					"imageAlt": "Portrait made only of pure black and pure white areas",
+					"note": "One bit provides two possible values: 0 and 1."
+				},
+				{
+					"question": "Which statement best describes how the computer stores the greyscale flower?",
+					"options": ["Each pixel stores a colour name", "Each pixel stores one intensity value", "Each pixel stores only 0 or 1", "The image is stored as vector lines"],
+					"answer": "B",
+					"image": "/mcq/basics-flower.jpg",
+					"imageAlt": "Greyscale photo of a daisy",
+					"note": "A greyscale pixel is represented by a single brightness or intensity value."
+				},
+				{
+					"question": "In the RGB example, what do the three numbers associated with one pixel represent?",
+					"options": ["Image width, height and depth", "Hue, saturation and brightness only", "Red, green and blue intensities", "Three neighbouring pixel locations"],
+					"answer": "C",
+					"image": "/mcq/basics-rgb.jpg",
+					"imageAlt": "Colour image of peppers with one pixel marked [240, 10, 20], next to the red, green and blue channels",
+					"note": "A colour pixel is commonly represented by its red, green and blue channel values."
+				},
+				{
+					"question": "The table shows all codes available with 3 bits. How many distinct values can 3 bits represent?",
+					"options": ["3", "6", "7", "8"],
+					"answer": "D",
+					"image": "/mcq/basics-3-bits.png",
+					"imageAlt": "Table of the 3-bit codes 000 to 111 with their decimal values 0 to 7",
+					"note": "Three bits represent 2³ = 8 distinct values."
+				},
+				{
+					"question": "Why is an 8-bit image able to represent intensity values from 0 to 255?",
+					"options": ["Because 2⁸ = 256 distinct values", "Because 8 × 255 = 256", "Because each pixel has 255 bits", "Because zero is not stored"],
+					"answer": "A",
+					"note": "Eight bits give 256 codes, which map exactly to the integers 0–255."
+				},
+				{
+					"question": "What mainly changes when the continuous scene is converted into the displayed coarse pixel grid?",
+					"options": ["The number of grey levels", "The number and spacing of sampled locations", "The meaning assigned to the object", "The colour model changes from RGB to CMYK"],
+					"answer": "B",
+					"image": "/mcq/basics-sampled-coarse.png",
+					"imageAlt": "Scene sampled on a coarse 4 by 4 grid of grey pixels",
+					"note": "Sampling determines where measurements are taken and therefore the spatial grid."
+				},
+				{
+					"question": "Compared with a 4 × 4 sample, what is the main effect of using a denser sampling grid for the same scene?",
+					"options": ["Fewer spatial measurements", "Fewer possible intensity values", "More spatial detail can be retained", "The image automatically becomes binary"],
+					"answer": "C",
+					"image": "/mcq/basics-sampled-dense.png",
+					"imageAlt": "The same scene sampled on a much denser grid of grey pixels",
+					"note": "Denser sampling captures the scene at more spatial locations."
+				},
+				{
+					"question": "A sampled brightness value of 157.843 is stored as 158. Which operation has occurred?",
+					"options": ["Segmentation", "Restoration", "Spatial sampling", "Quantisation"],
+					"answer": "D",
+					"image": "/mcq/basics-quantized-4.png",
+					"imageAlt": "Pixel grid drawn with only 4 grey levels",
+					"note": "Quantisation assigns a measured value to one permitted discrete level."
+				},
+				{
+					"question": "Which change would provide the smoothest representation of gradual intensity variations?",
+					"options": ["Increase the number of quantisation levels", "Reduce the number of pixels", "Stretch the image on screen", "Convert every pixel to black or white"],
+					"answer": "A",
+					"image": "/mcq/basics-quantized-16.png",
+					"imageAlt": "Pixel grid drawn with 16 grey levels",
+					"note": "More intensity levels reduce visible steps or banding in gradual tones."
+				},
+				{
+					"question": "In the illustrated processing chain, what is the role of the mathematical operation or algorithm?",
+					"options": ["To capture the scene with a lens", "To transform the digital input into a useful output", "To replace pixels with physical objects", "To guarantee object recognition in every case"],
+					"answer": "B",
+					"image": "/mcq/basics-processing-chain.jpg",
+					"imageAlt": "Flow chart: digital image, then mathematical operation or algorithm, then output images",
+					"note": "Image processing applies an operation to a digital image to produce a changed or analysed output."
+				},
+				{
+					"question": "Which technique is most directly illustrated by the improvement of the damaged old portrait?",
+					"options": ["Image acquisition", "Object detection", "Image restoration", "Colour-space conversion"],
+					"answer": "C",
+					"image": "/mcq/basics-old-portrait.jpg",
+					"imageAlt": "Old portrait with scratches and spots on the left, and the same portrait without damage on the right",
+					"note": "Restoration aims to recover an image degraded by damage, blur, or noise."
+				},
+				{
+					"question": "The coloured regions divide the room image into meaningful areas. Which task produced this result?",
+					"options": ["Image compression", "Histogram stretching", "Image registration", "Image segmentation"],
+					"answer": "D",
+					"image": "/mcq/basics-rooms.jpg",
+					"imageAlt": "Two bedroom photos above the same rooms with each area filled in one flat colour",
+					"note": "Segmentation partitions an image into regions or object areas."
+				},
+				{
+					"question": "The silhouette on the right is thicker than the original character. Which morphological effect is most likely?",
+					"options": ["Dilation", "Quantisation", "Sampling", "Compression"],
+					"answer": "A",
+					"image": "/mcq/basics-character.png",
+					"imageAlt": "White letter j on black, with an arrow and a question mark pointing to a version with thicker strokes",
+					"note": "Dilation expands foreground regions and makes strokes thicker."
+				},
+				{
+					"question": "The modified image uses a new mapping from an input pixel value to a darker output. What is the goal?",
+					"options": ["Reduce spatial resolution", "Improve visibility through image enhancement", "Divide the image into labelled objects", "Recover missing samples exactly"],
+					"answer": "B",
+					"image": "/mcq/basics-pixel-mapping.jpg",
+					"imageAlt": "Portrait where a pixel value of 130 minus the constant 70 gives 60, next to the resulting portrait",
+					"note": "Changing intensity values can improve contrast and make important detail easier to see."
+				},
+				{
+					"question": "Green boxes mark faces in the meeting image. Which image-analysis result is being shown?",
+					"options": ["Only image enhancement", "Only image compression", "Detection and localisation of faces", "Conversion from colour to greyscale"],
+					"answer": "C",
+					"image": "/mcq/basics-faces.jpg",
+					"imageAlt": "People sitting at a meeting table, with green boxes around three faces",
+					"note": "The system identifies faces and indicates their locations using bounding boxes."
+				},
+				{
+					"question": "In the street scene, which question requires localisation rather than classification alone?",
+					"options": ["Is this a digital image?", "Does the image use RGB values?", "Is a pedestrian class possible?", "Where are the pedestrians and vehicles?"],
+					"answer": "D",
+					"image": "/mcq/basics-street.jpg",
+					"imageAlt": "Street scene with labelled boxes around pedestrians, a car and a cyclist",
+					"note": "Localisation requires finding the positions of objects, not only naming their classes."
+				},
+				{
+					"question": "Which version would be most suitable for inspecting fine facial details?",
+					"options": ["The high-detail version", "The low-detail version", "The medium-detail version only", "All versions always reveal equal detail"],
+					"answer": "A",
+					"image": "/mcq/basics-detail-levels.jpg",
+					"imageAlt": "Three photos labelled low detail, medium detail and high detail",
+					"note": "Higher spatial resolution supports the distinction of smaller spatial features."
+				},
+				{
+					"question": "The car remains recognisable, but its number plate becomes difficult to read. What best explains this?",
+					"options": ["The scene has too many grey levels", "The spatial resolution is insufficient for the smaller detail", "The image contains no pixels", "The object has been segmented"],
+					"answer": "B",
+					"image": "/mcq/basics-car.jpg",
+					"imageAlt": "The same car shown twice, sharp and at a lower resolution",
+					"note": "Resolution may be adequate for one task, such as counting cars, but inadequate for reading fine text."
+				},
+				{
+					"question": "What visual artefact becomes more likely when an image is represented using very few grey levels?",
+					"options": ["More spatial samples", "Sharper fine detail", "Banding or false contouring", "A larger field of view"],
+					"answer": "C",
+					"image": "/mcq/basics-grey-levels.jpg",
+					"imageAlt": "The same photo of a child shown with 32, 16, 8 and 4 grey levels",
+					"note": "Too few intensity levels create visible jumps between tones."
+				},
+				{
+					"question": "Which stage is most directly responsible for assigning a semantic identity to an extracted object?",
+					"options": ["Image acquisition", "Image enhancement", "Morphological processing", "Object recognition"],
+					"answer": "D",
+					"image": "/mcq/basics-stages.png",
+					"imageAlt": "Flow chart of image processing stages, from problem domain and image acquisition through to object recognition",
+					"note": "Object recognition assigns a class or identity to a represented object."
+				}
+			]
+		},
+		{
 			"id": "histograms",
 			"name": "Histograms and histogram equalization",
 			"group": "Lecture quizzes",
