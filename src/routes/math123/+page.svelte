@@ -1,10 +1,10 @@
 <script lang="ts">
     import { onMount, tick } from "svelte";
     import {
-        groups, grade, render_text, loadResults, saveResults,
+        groups, grade, loadResults, saveResults,
         type MathCategory, type Results, type Verdict
     } from "$lib/math_quiz";
-    import { render_expression } from "$lib/common";
+    import { render_expression, render_text } from "$lib/common";
 
     let results = $state<Results>({});
     let category = $state<MathCategory | null>(null);
