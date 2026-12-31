@@ -3,11 +3,7 @@
 
     const links = [
         { href: "./", path: "/", name: "Calculator" },
-        { href: "./math123", path: "/math123", name: "MATH123" },
-        { href: "./inf250", path: "inf250", name: "INF250" },
-        { href: "./dat200", path: "/dat200", name: "DAT200" },
-        { href: "./inf230", path: "/inf230", name: "INF230" },
-        { href: "./inf230-query", path: "/inf230-query", name: "INF230 query lab" },
+        { href: "./fys103", path: "/fys103", name: "FYS103" },
         { href: "./fys235", path: "/fys235", name: "FYS235" },
         { href: "./licenses", path: "/licenses", name: "Licenses & Acknowledgments" },
         { href: "./privacy", path: "/privacy", name: "Privacy Policy" }

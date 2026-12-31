@@ -1,4 +1,4 @@
-import type { Chapter } from "../types";
+import type { Chapter } from "$lib/course/types";
 
 const r = String.raw;
 

@@ -1,5 +1,5 @@
-import type { Chapter } from "../types";
-import { circuit, txt, W } from "../draw";
+import type { Chapter } from "$lib/course/types";
+import { circuit, txt, W } from "$lib/course/draw";
 
 const r = String.raw;
 
